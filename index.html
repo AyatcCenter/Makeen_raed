@@ -25,7 +25,8 @@ button.secondary{background:#e8f0ed;color:var(--navy)}button:disabled{opacity:.4
 .resultIcon{font-size:42px;text-align:center}.scratchWrap{position:relative;max-width:390px;margin:14px auto;border-radius:18px;overflow:hidden;touch-action:none;background:linear-gradient(135deg,#e9d9b2,#f7edcf);border:2px solid #d4bd86}
 .prize{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#604c25;font-weight:bold;font-size:22px;line-height:1.7}
 #scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
-.note{font-size:13px;color:var(--muted);line-height:1.8}.footer{text-align:center;color:#829398;font-size:11px;margin-top:24px}
+.note{font-size:13px;color:var(--muted);line-height:1.8}.path{display:grid;gap:9px;margin-top:16px}.pathItem{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:14px;background:#fff}.pathItem .num{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:#eaf2ef;color:var(--navy);font-weight:bold}.pathItem.locked{opacity:.48;background:#f4f4f0}.pathItem.current{border:2px solid var(--teal);background:#f0f7f3}.pathItem button{margin-right:auto;padding:9px 13px;font-size:13px}.pathItem .meta{font-size:11px;color:var(--muted);margin-top:4px}
+.footer{text-align:center;color:#829398;font-size:11px;margin-top:24px}
 @media(max-width:520px){.card{padding:18px;border-radius:18px}h1{font-size:24px}}
 </style></head>
 <body><main class="wrap">
@@ -41,14 +42,13 @@ button.secondary{background:#e8f0ed;color:var(--navy)}button:disabled{opacity:.4
 <section id="home" class="hidden">
 <div class="card"><div class="eyebrow">مسارك الحالي</div><h2 id="hello">أهلًا!</h2><p class="sub">اختر الدرس المتاح وابدأ الاختبار بعد مراجعته من كتابك.</p>
 <div class="progress"><span id="homeProgress"></span></div><div class="row space"><span class="small">تقدمك في الاستدراك</span><span class="lessonNo">محطاتك التعليمية</span></div></div>
-<div class="card"><div class="row space"><h2 style="margin:0">محطات الاستدراك</h2><span class="lessonNo">الأسبوع العاشر • الحصة 17</span></div>
-<h3 style="margin:18px 0 6px">التوحيد وآثاره على الفرد</h3><p class="sub">اختبار من 10 أسئلة من محتوى الدرس في مقرر مرحلة رائد.</p>
-<button class="full" id="beginQuiz">ابدأ الاختبار</button>
-<p class="small" id="doneNote"></p></div>
+<div class="card"><div class="row space"><h2 style="margin:0">طريق الاستدراك</h2><span class="lessonNo">من الأسبوع العاشر فصاعدًا</span></div>
+<p class="sub">اجتز كل محطة لتحرير المحطة التالية. أُدرجت هنا الدروس المشتركة بين التقويم والكتاب فقط.</p>
+<div id="lessonPath" class="path"></div><p class="small" id="doneNote"></p></div>
 </section>
 <section id="quiz" class="card hidden">
 <div class="row space"><span class="lessonNo">خاص بمرحلة رائد</span><span class="small" id="counter">السؤال 1 من 10</span></div>
-<h2>التوحيد وآثاره على الفرد</h2><div class="progress"><span id="quizProgress"></span></div>
+<h2 id="quizTitle">التوحيد وآثاره على الفرد</h2><div class="progress"><span id="quizProgress"></span></div>
 <div class="question" id="question"></div><div class="answers" id="answers"></div>
 <div class="row space" style="margin-top:18px"><span class="small" id="feedback">اختر إجابة واحدة.</span><button id="next" disabled>التالي</button></div>
 </section>
@@ -64,18 +64,36 @@ button.secondary{background:#e8f0ed;color:var(--navy)}button:disabled{opacity:.4
 <footer class="footer">مكين • جيل قوي أمين — رحلة المراجعة</footer>
 </main>
 <script>
-const questions = [
+const lessons = [
+{no:17,week:"الأسبوع العاشر",title:"التوحيد وآثاره على الفرد",questions:[
 {q:"ما الأثر الذي يدفع المؤمن إلى الإكثار من الأعمال الصالحة؟",a:["المسارعة إلى الأعمال الصالحة","الاعتزاز بالمال","الاعتماد على الناس"],c:0},
 {q:"كيف يكون موقف الموحد إذا نزل به بلاء؟",a:["يعترض على قضاء الله","يرضى بقضاء الله ويصبر","يترك السعي والعمل"],c:1},
 {q:"التوكل على الله يكون مع:",a:["ترك الأخذ بالأسباب","الاعتماد على الأسباب وحدها","الأخذ بالأسباب مع اعتماد القلب على الله"],c:2},
-{q:"ما معنى الاعتزاز بالدين كما ورد في الدرس؟",a:["أن يرى المسلم أن العزة الحقيقية في التوحيد","أن يكون مصدر العزة التقدم التقني فقط","أن يقلد المجتمعات الأخرى"],c:0},
-{q:"من أمثلة الثبات على الحق في الدرس:",a:["تراجع إبراهيم عليه السلام عن الحق","ثبات إبراهيم عليه السلام وقوله: حسبنا الله ونعم الوكيل","طلب إبراهيم عليه السلام رضا قومه"],c:1},
-{q:"ماذا كان يقول بلال رضي الله عنه حين عُذّب لإرغامه على الكفر؟",a:["أحدٌ أحد","أنا أستعين بمالي","لن أتكلم"],c:0},
-{q:"بماذا يطمئن صاحب التوحيد تجاه الرزق؟",a:["أن الناس هم الرازقون","أن الله وحده الرزاق، مع سعيه في كسب رزقه","أنه لا يحتاج إلى السعي"],c:1},
-{q:"أي سلوك يدل على أثر التوحيد في التواضع؟",a:["التكبر عند حصول النعمة","الفخر بالمال والقوة","إدراك أن النعمة من الله وعدم التكبر"],c:2},
-{q:"ما أعظم آثار التوحيد المذكورة في الدرس؟",a:["الفوز بالجنة والنجاة من النار","كثرة المال فقط","الشهرة بين الناس"],c:0},
-{q:"بحسب الدرس، ما العلاقة بين التوحيد والأعمال الصالحة؟",a:["لا علاقة بينهما","التوحيد يدفع المؤمن إلى الأعمال الصالحة والإكثار منها","الأعمال الصالحة تغني عن التوحيد"],c:1}
+{q:"ما معنى الاعتزاز بالدين في الدرس؟",a:["أن العزة الحقيقية في التوحيد","أن العزة في المال فقط","تقليد الآخرين"],c:0},
+{q:"من مثال الثبات على الحق في الدرس:",a:["تراجع إبراهيم عليه السلام","قول إبراهيم عليه السلام: حسبنا الله ونعم الوكيل","طلب رضا قومه"],c:1},
+{q:"ماذا كان يقول بلال رضي الله عنه حين عُذّب؟",a:["أحدٌ أحد","لن أتكلم","أنا أستعين بمالي"],c:0},
+{q:"بماذا يطمئن صاحب التوحيد تجاه الرزق؟",a:["الناس هم الرازقون","الله وحده الرزاق مع السعي في الكسب","لا يحتاج إلى السعي"],c:1},
+{q:"أي سلوك يدل على أثر التوحيد في التواضع؟",a:["التكبر عند النعمة","الفخر بالقوة","نسبة النعمة إلى الله وعدم التكبر"],c:2},
+{q:"ما أعظم آثار التوحيد المذكورة في الدرس؟",a:["الفوز بالجنة والنجاة من النار","الشهرة","كثرة المال فقط"],c:0},
+{q:"ما العلاقة بين التوحيد والعمل الصالح؟",a:["لا علاقة بينهما","التوحيد يدفع إلى العمل الصالح والإكثار منه","العمل يغني عن التوحيد"],c:1}]},
+{no:18,week:"الأسبوع العاشر",title:"أحكام الصلاة (3)",questions:[
+{q:"أي مما يأتي يُعد من سنن الصلاة؟",a:["رفع اليدين مع تكبيرة الإحرام","ترك ركن عمدًا","الأكل والشرب"],c:0},
+{q:"متى يُقال: سبحان ربي العظيم؟",a:["في السجود","في الركوع","بين السجدتين"],c:1},
+{q:"ما الذكر المذكور في الدرس عند السجود؟",a:["سبحان ربي الأعلى","سمع الله لمن حمده","رب اغفر لي"],c:0},
+{q:"أي مما يأتي من سنن الصلاة؟",a:["الكلام عمدًا","التشهد الأول","كثرة الحركة بلا حاجة"],c:1},
+{q:"ما حكم الأكل والشرب عمدًا أثناء الصلاة؟",a:["من سننها","لا يؤثر","من مبطلاتها"],c:2},
+{q:"أي تصرف يبطل الصلاة بحسب الدرس؟",a:["النظر إلى موضع السجود","القهقهة بصوت عالٍ","الدعاء بين السجدتين"],c:1},
+{q:"ماذا يبطل الصلاة إذا فُعل عمدًا؟",a:["زيادة ركن أو ركعة","قراءة سورة بعد الفاتحة","رفع اليدين عند التكبير"],c:0},
+{q:"ما حكم الكلام عمدًا في غير مصلحة الصلاة؟",a:["سنة","مباح","من مبطلات الصلاة"],c:2},
+{q:"إذا شك المصلي في خروج ريح ولم يتيقن، فماذا يفعل؟",a:["ينصرف فورًا","لا ينصرف حتى يتيقن","يعيد الصلاة مباشرة"],c:1},
+{q:"أي عبارة صحيحة عن ترك ركن نسيانًا كما ورد في الدرس؟",a:["لا يفعل شيئًا","يترك الصلاة","إن تذكره في الركعة عاد وأتى به"],c:2}]}
 ];
+const routeLessons=[
+[17,"التوحيد وآثاره على الفرد","أعرف ديني"],[18,"أحكام الصلاة (3)","عباداتي"],[19,"التوحيد وآثاره على المجتمع","أعرف ديني"],[20,"الأذان والإقامة","عباداتي"],
+[26,"صلاتا الجماعة والجمعة","عباداتي"],[27,"أنواع صلاة التطوع","عباداتي"],[28,"طرق إصلاح النفس","أعرف ديني"],[29,"صلاة العيدين","عباداتي"],[31,"أحكام الجنازة","عباداتي"],[33,"صلاتا الكسوف والخسوف","عباداتي"],[37,"أهمية الزكاة","عباداتي"],[39,"الأموال التي تجب فيها الزكاة","عباداتي"],[41,"مصارف الزكاة","عباداتي"],[43,"مشروعية الصيام","عباداتي"],[45,"فضل الصيام","عباداتي"],[46,"أركان الصيام","عباداتي"],[48,"مبطلات الصيام","عباداتي"]
+];
+let activeLesson=17;
+let questions=lessons[0].questions;
 const prizes=[
 "شيكولاتة من ماما 🍫","ساندوتش تحبه من ماما 🥪","قطعة كيك من ماما 🍰","آيس كريم من ماما 🍦","فشار مخصوص من ماما 🍿","ماما تحكي لك حكاية 📖",
 "10 جنيه من بابا 🎁","آيس كريم من بابا 🍦","حاجة حلوة من السوبر ماركت من بابا 🍬","بابا يلعب معك 15 دقيقة ⚽","مشوار ربع ساعة مع بابا 🚶","بابا يقول لك 3 حاجات حلوة بيحبها فيك 💚",
@@ -90,16 +108,16 @@ function save(data){localStorage.setItem("makeenRaed",JSON.stringify(data))}
 function enter(){name=$("student").value.trim();if(!name){$("student").focus();return}save({...load(),name});$("hello").textContent="أهلًا يا "+name+"!";show("home")}
 $("start").onclick=enter;
 $("student").addEventListener("keydown",e=>{if(e.key==="Enter")enter()});
-$("beginQuiz").onclick=()=>{idx=0;score=0;renderQ();show("quiz")};
+function startLesson(no){const l=lessons.find(x=>x.no===no);if(!l)return;activeLesson=no;questions=l.questions;idx=0;score=0;$("quizTitle").textContent=l.title;renderQ();show("quiz")}
 function renderQ(){chosen=null;$("next").disabled=true;$("feedback").textContent="اختر إجابة واحدة.";
 $("counter").textContent=`السؤال ${idx+1} من 10`;$("quizProgress").style.width=(idx*10)+"%";
 const q=questions[idx];$("question").textContent=q.q;$("answers").innerHTML="";
 q.a.forEach((v,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=v;b.onclick=()=>{if(chosen!==null)return;chosen=i;let ok=i===q.c;if(ok)score++;[...$("answers").children].forEach((el,j)=>{if(j===q.c)el.classList.add("correct");else if(j===i)el.classList.add("wrong")});$("feedback").textContent=ok?"إجابة صحيحة، أحسنت!":"ليست هذه الإجابة الصحيحة. راجع الدرس وحاول في المرة القادمة."; $("next").disabled=false};$("answers").appendChild(b)})}
 $("next").onclick=()=>{if(idx<9){idx++;renderQ()}else finish()};
-function finish(){let passed=score>=5;let d=load();d.name=name;d.lastScore=score;d.passed=passed;save(d);$("score").textContent=score+"/10";$("resultIcon").textContent=passed?"🏆":"💪";$("resultTitle").textContent=passed?"أحسنت يا بطل! اجتزت الاختبار":"لسه قدامك فرصة يا بطل";$("resultText").textContent=passed?"نجحت في اختبار درس التوحيد وآثاره على الفرد. اكشف هديتك!": "تحتاج إلى 5 إجابات صحيحة على الأقل للنجاح. راجع الدرس ثم أعد المحاولة."; $("passArea").classList.toggle("hidden",!passed);$("retryArea").classList.toggle("hidden",passed);if(passed)initScratch();show("result")}
+function finish(){let passed=score>=5;let d=load();d.name=name;d.lastScore=score;d.completed=d.completed||[];if(passed&&!d.completed.includes(activeLesson))d.completed.push(activeLesson);d.passed=d.completed.includes(17);save(d);$("score").textContent=score+"/10";$("resultIcon").textContent=passed?"🏆":"💪";$("resultTitle").textContent=passed?"أحسنت يا بطل! اجتزت الاختبار":"لسه قدامك فرصة يا بطل";$("resultText").textContent=passed?"اجتزت اختبار "+lessons.find(x=>x.no===activeLesson).title+" بنجاح. اكشف هديتك!": "تحتاج إلى 5 إجابات صحيحة على الأقل للنجاح. راجع الدرس ثم أعد المحاولة."; $("passArea").classList.toggle("hidden",!passed);$("retryArea").classList.toggle("hidden",passed);if(passed)initScratch();show("result")}
 $("retry").onclick=()=>{$("beginQuiz").click()};
 $("backHome").onclick=()=>{show("home");refreshHome()};
-function refreshHome(){let d=load();if(d.name){name=d.name;$("hello").textContent="أهلًا يا "+name+"!";$("student").value=name}if(d.passed){$("homeProgress").style.width="100%";$("doneNote").textContent="تم اجتياز الاختبار التجريبي بنجاح."}else{$("homeProgress").style.width="0%";$("doneNote").textContent=""}}
+function refreshHome(){let d=load();if(d.name){name=d.name;$("hello").textContent="أهلًا يا "+name+"!";$("student").value=name}const completed=d.completed||[];const next=routeLessons.find(x=>!completed.includes(x[0]));const pct=Math.round(completed.length/routeLessons.length*100);$("homeProgress").style.width=pct+"%";$("doneNote").textContent=`أنجزت ${completed.length} من ${routeLessons.length} محطة.`;const path=$("lessonPath");path.innerHTML="";routeLessons.forEach((item,i)=>{const [no,title,subject]=item;const done=completed.includes(no),open=next&&next[0]===no;const el=document.createElement("div");el.className="pathItem "+(done?"done":open?"current":"locked");const num=document.createElement("span");num.className="num";num.textContent=done?"✓":String(i+1);const info=document.createElement("div");info.innerHTML=`<strong>${title}</strong><div class="meta">الحصة ${no} • ${subject}</div>`;el.append(num,info);if(lessons.some(l=>l.no===no)){const b=document.createElement("button");b.textContent=done?"مراجعة الاختبار":open?"ابدأ الاختبار":"مغلق";b.disabled=!done&&!open;b.onclick=()=>startLesson(no);el.append(b)}else{const b=document.createElement("button");b.textContent="قريبًا";b.disabled=true;el.append(b)}path.append(el)})}
 function initScratch(){const p=prizes[Math.floor(Math.random()*prizes.length)];prize=p;$("prize").textContent=p;revealed=false;let c=$("scratch"),box=c.parentElement,ctx=c.getContext("2d");c.width=box.clientWidth*devicePixelRatio;c.height=box.clientHeight*devicePixelRatio;c.style.width=box.clientWidth+"px";c.style.height=box.clientHeight+"px";ctx.scale(devicePixelRatio,devicePixelRatio);ctx.fillStyle="#9db9b4";ctx.fillRect(0,0,box.clientWidth,box.clientHeight);ctx.fillStyle="#164f63";ctx.font="bold 19px Tahoma";ctx.textAlign="center";ctx.fillText("اكشط هنا واكتشف هديتك",box.clientWidth/2,box.clientHeight/2);ctx.globalCompositeOperation="destination-out";
 let drawing=false;function scratch(e){if(!drawing)return;let r=c.getBoundingClientRect(),x=(e.clientX-r.left),y=(e.clientY-r.top);ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();let data=ctx.getImageData(0,0,c.width,c.height).data,clear=0;for(let i=3;i<data.length;i+=4)if(data[i]<20)clear++;if(clear/(data.length/4)>.42&&!revealed){revealed=true;c.style.opacity="0";$("share").disabled=false}}
 c.onpointerdown=e=>{drawing=true;c.setPointerCapture(e.pointerId);scratch(e)};c.onpointermove=scratch;c.onpointerup=()=>drawing=false;c.onpointercancel=()=>drawing=false}
