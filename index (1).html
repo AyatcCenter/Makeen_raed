@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#145b70">
+<title>مكين | استدراك رائد</title>
+<style>
+:root{--navy:#15566d;--teal:#6ca7a4;--cream:#f6f3eb;--ink:#244653;--muted:#71858a;--line:#dce5df;--gold:#d4ad62}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f7f4ec,#eaf1ed);color:var(--ink);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:18px 14px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 18px}
+.tag{font-size:12px;color:var(--navy);border:1px solid #b9d1cc;padding:8px 12px;border-radius:30px;background:#ffffff9c;font-weight:bold}
+.card{background:#fffdf9;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 12px 32px #315c6810;margin:14px 0}
+h1,h2,h3,p{margin-top:0}h1{color:var(--navy);font-size:28px;margin-bottom:8px}h2{color:var(--navy);font-size:21px}
+.sub{color:var(--muted);line-height:1.8}.eyebrow{color:var(--teal);font-size:13px;font-weight:bold;letter-spacing:.2px}
+input{width:100%;padding:15px;border:1px solid var(--line);border-radius:13px;font:inherit;background:white;margin:8px 0 14px}
+button{font:inherit;cursor:pointer;border:0;border-radius:13px;padding:14px 18px;background:var(--navy);color:white;font-weight:bold}
+button.secondary{background:#e8f0ed;color:var(--navy)}button:disabled{opacity:.45;cursor:not-allowed}.full{width:100%}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.space{justify-content:space-between}
+.lessonNo{background:#edf4f1;color:var(--navy);padding:6px 10px;border-radius:9px;font-size:12px;font-weight:bold}
+.progress{height:8px;background:#e8eeeb;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--teal);width:0;transition:.2s}
+.question{font-size:20px;line-height:1.8;color:#1d4859;margin:14px 0 20px}
+.answers{display:grid;gap:10px}.answer{padding:14px;border:1px solid var(--line);border-radius:13px;background:white;text-align:right;color:var(--ink);font-weight:normal;line-height:1.6}
+.answer.selected{border:2px solid var(--teal);background:#eef6f3}.answer.correct{border:2px solid #4d9b73;background:#edf8f0}.answer.wrong{border:2px solid #c77b73;background:#fff1ef}
+.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}.score{font-size:48px;color:var(--navy);font-weight:bold;text-align:center}
+.resultIcon{font-size:42px;text-align:center}.scratchWrap{position:relative;max-width:390px;margin:14px auto;border-radius:18px;overflow:hidden;touch-action:none;background:linear-gradient(135deg,#e9d9b2,#f7edcf);border:2px solid #d4bd86}
+.prize{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#604c25;font-weight:bold;font-size:22px;line-height:1.7}
+#scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.note{font-size:13px;color:var(--muted);line-height:1.8}.footer{text-align:center;color:#829398;font-size:11px;margin-top:24px}
+@media(max-width:520px){.card{padding:18px;border-radius:18px}h1{font-size:24px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><span class="tag">خاص بمرحلة رائد</span></header>
+<section id="welcome" class="card">
+<div class="eyebrow">رحلة الاستدراك • الفصل الدراسي الأول</div>
+<h1>أهلًا بك يا بطل مكين!</h1>
+<p class="sub">خطوة جديدة لمراجعة ما تعلمته وإتقان دروسك. اكتب اسمك لنبدأ.</p>
+<label for="student">اسم الطالب</label><input id="student" maxlength="70" placeholder="اكتب اسمك هنا">
+<button class="full" id="start">ابدأ الرحلة</button>
+<p class="small" style="margin:14px 0 0">تقدمك يُحفظ على هذا الجهاز فقط، ولا يتم إرسال بياناتك إلى قاعدة بيانات.</p>
+</section>
+<section id="home" class="hidden">
+<div class="card"><div class="eyebrow">مسارك الحالي</div><h2 id="hello">أهلًا!</h2><p class="sub">اختر الدرس المتاح وابدأ الاختبار بعد مراجعته من كتابك.</p>
+<div class="progress"><span id="homeProgress"></span></div><div class="row space"><span class="small">تقدمك في الاستدراك</span><span class="lessonNo">1 درس تجريبي</span></div></div>
+<div class="card"><div class="row space"><h2 style="margin:0">محطات الاستدراك</h2><span class="lessonNo">الأسبوع العاشر • الحصة 17</span></div>
+<h3 style="margin:18px 0 6px">التوحيد وآثاره على الفرد</h3><p class="sub">اختبار من 10 أسئلة من محتوى الدرس في مقرر مرحلة رائد.</p>
+<button class="full" id="beginQuiz">ابدأ الاختبار</button>
+<p class="small" id="doneNote"></p></div>
+</section>
+<section id="quiz" class="card hidden">
+<div class="row space"><span class="lessonNo">خاص بمرحلة رائد</span><span class="small" id="counter">السؤال 1 من 10</span></div>
+<h2>التوحيد وآثاره على الفرد</h2><div class="progress"><span id="quizProgress"></span></div>
+<div class="question" id="question"></div><div class="answers" id="answers"></div>
+<div class="row space" style="margin-top:18px"><span class="small" id="feedback">اختر إجابة واحدة.</span><button id="next" disabled>التالي</button></div>
+</section>
+<section id="result" class="card hidden">
+<div class="resultIcon" id="resultIcon">🌟</div><h2 id="resultTitle" style="text-align:center"></h2><div class="score" id="score"></div><p class="sub" id="resultText" style="text-align:center"></p>
+<div id="passArea" class="hidden"><h3 style="text-align:center;color:var(--navy)">بطاقة مكافأتك 🎁</h3><p class="note" style="text-align:center">اسحب بإصبعك أو حرّك المؤشر على البطاقة لاكتشاف هديتك.</p>
+<div class="scratchWrap"><div class="prize" id="prize"></div><canvas id="scratch"></canvas></div>
+<button class="full" id="share">مشاركة النتيجة على تليجرام</button>
+<p class="small" style="text-align:center">ستُفتح رسالة جاهزة، ويمكنك اختيار المجموعة وإرسالها بنفسك.</p></div>
+<div id="retryArea" class="hidden"><button class="full" id="retry">أعد المحاولة</button></div>
+<button class="secondary full" style="margin-top:12px" id="backHome">العودة للرئيسية</button>
+</section>
+<footer class="footer">مكين • جيل قوي أمين — نسخة تجريبية لمرحلة رائد</footer>
+</main>
+<script>
+const questions = [
+{q:"ما الأثر الذي يدفع المؤمن إلى الإكثار من الأعمال الصالحة؟",a:["المسارعة إلى الأعمال الصالحة","الاعتزاز بالمال","الاعتماد على الناس"],c:0},
+{q:"كيف يكون موقف الموحد إذا نزل به بلاء؟",a:["يعترض على قضاء الله","يرضى بقضاء الله ويصبر","يترك السعي والعمل"],c:1},
+{q:"التوكل على الله يكون مع:",a:["ترك الأخذ بالأسباب","الاعتماد على الأسباب وحدها","الأخذ بالأسباب مع اعتماد القلب على الله"],c:2},
+{q:"ما معنى الاعتزاز بالدين كما ورد في الدرس؟",a:["أن يرى المسلم أن العزة الحقيقية في التوحيد","أن يكون مصدر العزة التقدم التقني فقط","أن يقلد المجتمعات الأخرى"],c:0},
+{q:"من أمثلة الثبات على الحق في الدرس:",a:["تراجع إبراهيم عليه السلام عن الحق","ثبات إبراهيم عليه السلام وقوله: حسبنا الله ونعم الوكيل","طلب إبراهيم عليه السلام رضا قومه"],c:1},
+{q:"ماذا كان يقول بلال رضي الله عنه حين عُذّب لإرغامه على الكفر؟",a:["أحدٌ أحد","أنا أستعين بمالي","لن أتكلم"],c:0},
+{q:"بماذا يطمئن صاحب التوحيد تجاه الرزق؟",a:["أن الناس هم الرازقون","أن الله وحده الرزاق، مع سعيه في كسب رزقه","أنه لا يحتاج إلى السعي"],c:1},
+{q:"أي سلوك يدل على أثر التوحيد في التواضع؟",a:["التكبر عند حصول النعمة","الفخر بالمال والقوة","إدراك أن النعمة من الله وعدم التكبر"],c:2},
+{q:"ما أعظم آثار التوحيد المذكورة في الدرس؟",a:["الفوز بالجنة والنجاة من النار","كثرة المال فقط","الشهرة بين الناس"],c:0},
+{q:"بحسب الدرس، ما العلاقة بين التوحيد والأعمال الصالحة؟",a:["لا علاقة بينهما","التوحيد يدفع المؤمن إلى الأعمال الصالحة والإكثار منها","الأعمال الصالحة تغني عن التوحيد"],c:1}
+];
+const prizes=["ليك سناك من ماما 🍿","ليك شوكولاتة من ماما 🍫","ليك آيس كريم من ماما 🍦","ليك 10 جنيه هدية من بابا 🎁","بابا يعزمك على عصير 🧃","ليك فشار مخصوص من ماما 🍿","ماما تعملك الساندوتش اللي بتحبه 🥪","ليك قطعة كيك من ماما 🍰"];
+let name="",idx=0,score=0,chosen=null,prize="",revealed=false;
+const $=id=>document.getElementById(id);
+function show(id){["welcome","home","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function load(){try{return JSON.parse(localStorage.getItem("makeenRaed")||"{}")}catch(e){return {}}}
+function save(data){localStorage.setItem("makeenRaed",JSON.stringify(data))}
+function enter(){name=$("student").value.trim();if(!name){$("student").focus();return}save({...load(),name});$("hello").textContent="أهلًا يا "+name+"!";show("home")}
+$("start").onclick=enter;
+$("student").addEventListener("keydown",e=>{if(e.key==="Enter")enter()});
+$("beginQuiz").onclick=()=>{idx=0;score=0;renderQ();show("quiz")};
+function renderQ(){chosen=null;$("next").disabled=true;$("feedback").textContent="اختر إجابة واحدة.";
+$("counter").textContent=`السؤال ${idx+1} من 10`;$("quizProgress").style.width=(idx*10)+"%";
+const q=questions[idx];$("question").textContent=q.q;$("answers").innerHTML="";
+q.a.forEach((v,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=v;b.onclick=()=>{if(chosen!==null)return;chosen=i;let ok=i===q.c;if(ok)score++;[...$("answers").children].forEach((el,j)=>{if(j===q.c)el.classList.add("correct");else if(j===i)el.classList.add("wrong")});$("feedback").textContent=ok?"إجابة صحيحة، أحسنت!":"ليست هذه الإجابة الصحيحة. راجع الدرس وحاول في المرة القادمة."; $("next").disabled=false};$("answers").appendChild(b)})}
+$("next").onclick=()=>{if(idx<9){idx++;renderQ()}else finish()};
+function finish(){let passed=score>=8;let d=load();d.name=name;d.lastScore=score;d.passed=passed;save(d);$("score").textContent=score+"/10";$("resultIcon").textContent=passed?"🏆":"💪";$("resultTitle").textContent=passed?"أحسنت يا بطل! اجتزت الاختبار":"لسه قدامك فرصة يا بطل";$("resultText").textContent=passed?"نجحت في اختبار درس التوحيد وآثاره على الفرد. اكشف هديتك!": "تحتاج إلى 8 إجابات صحيحة على الأقل للنجاح. راجع الدرس ثم أعد المحاولة."; $("passArea").classList.toggle("hidden",!passed);$("retryArea").classList.toggle("hidden",passed);if(passed)initScratch();show("result")}
+$("retry").onclick=()=>{$("beginQuiz").click()};
+$("backHome").onclick=()=>{show("home");refreshHome()};
+function refreshHome(){let d=load();if(d.name){name=d.name;$("hello").textContent="أهلًا يا "+name+"!";$("student").value=name}if(d.passed){$("homeProgress").style.width="100%";$("doneNote").textContent="تم اجتياز الاختبار التجريبي بنجاح."}else{$("homeProgress").style.width="0%";$("doneNote").textContent=""}}
+function initScratch(){const p=prizes[Math.floor(Math.random()*prizes.length)];prize=p;$("prize").textContent=p;revealed=false;let c=$("scratch"),box=c.parentElement,ctx=c.getContext("2d");c.width=box.clientWidth*devicePixelRatio;c.height=box.clientHeight*devicePixelRatio;c.style.width=box.clientWidth+"px";c.style.height=box.clientHeight+"px";ctx.scale(devicePixelRatio,devicePixelRatio);ctx.fillStyle="#9db9b4";ctx.fillRect(0,0,box.clientWidth,box.clientHeight);ctx.fillStyle="#164f63";ctx.font="bold 19px Tahoma";ctx.textAlign="center";ctx.fillText("اكشط هنا واكتشف هديتك",box.clientWidth/2,box.clientHeight/2);ctx.globalCompositeOperation="destination-out";
+let drawing=false;function scratch(e){if(!drawing)return;let r=c.getBoundingClientRect(),x=(e.clientX-r.left),y=(e.clientY-r.top);ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();let data=ctx.getImageData(0,0,c.width,c.height).data,clear=0;for(let i=3;i<data.length;i+=4)if(data[i]<20)clear++;if(clear/(data.length/4)>.42&&!revealed){revealed=true;c.style.opacity="0";$("share").disabled=false}}
+c.onpointerdown=e=>{drawing=true;c.setPointerCapture(e.pointerId);scratch(e)};c.onpointermove=scratch;c.onpointerup=()=>drawing=false;c.onpointercancel=()=>drawing=false}
+$("share").onclick=()=>{
+const message=`نتيجة الطالب: ${name}
+المرحلة: رائد
+الدرس: التوحيد وآثاره على الفرد
+الدرجة: ${score}/10
+الجائزة: ${prize}`;
+const shareUrl=`https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(message)}`;
+window.open(shareUrl,"_blank","noopener,noreferrer");
+};
+let saved=load();if(saved.name){name=saved.name;$("student").value=name;refreshHome();show("home")}
+</script></body></html>
