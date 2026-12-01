@@ -40,7 +40,7 @@ button.secondary{background:#e8f0ed;color:var(--navy)}button:disabled{opacity:.4
 </section>
 <section id="home" class="hidden">
 <div class="card"><div class="eyebrow">مسارك الحالي</div><h2 id="hello">أهلًا!</h2><p class="sub">اختر الدرس المتاح وابدأ الاختبار بعد مراجعته من كتابك.</p>
-<div class="progress"><span id="homeProgress"></span></div><div class="row space"><span class="small">تقدمك في الاستدراك</span><span class="lessonNo">1 درس تجريبي</span></div></div>
+<div class="progress"><span id="homeProgress"></span></div><div class="row space"><span class="small">تقدمك في الاستدراك</span><span class="lessonNo">محطاتك التعليمية</span></div></div>
 <div class="card"><div class="row space"><h2 style="margin:0">محطات الاستدراك</h2><span class="lessonNo">الأسبوع العاشر • الحصة 17</span></div>
 <h3 style="margin:18px 0 6px">التوحيد وآثاره على الفرد</h3><p class="sub">اختبار من 10 أسئلة من محتوى الدرس في مقرر مرحلة رائد.</p>
 <button class="full" id="beginQuiz">ابدأ الاختبار</button>
@@ -56,12 +56,12 @@ button.secondary{background:#e8f0ed;color:var(--navy)}button:disabled{opacity:.4
 <div class="resultIcon" id="resultIcon">🌟</div><h2 id="resultTitle" style="text-align:center"></h2><div class="score" id="score"></div><p class="sub" id="resultText" style="text-align:center"></p>
 <div id="passArea" class="hidden"><h3 style="text-align:center;color:var(--navy)">بطاقة مكافأتك 🎁</h3><p class="note" style="text-align:center">اسحب بإصبعك أو حرّك المؤشر على البطاقة لاكتشاف هديتك.</p>
 <div class="scratchWrap"><div class="prize" id="prize"></div><canvas id="scratch"></canvas></div>
-<button class="full" id="share">مشاركة النتيجة على تليجرام</button>
+<button class="full" id="share" disabled>مشاركة النتيجة على تليجرام</button>
 <p class="small" style="text-align:center">ستُفتح رسالة جاهزة، ويمكنك اختيار المجموعة وإرسالها بنفسك.</p></div>
 <div id="retryArea" class="hidden"><button class="full" id="retry">أعد المحاولة</button></div>
 <button class="secondary full" style="margin-top:12px" id="backHome">العودة للرئيسية</button>
 </section>
-<footer class="footer">مكين • جيل قوي أمين — نسخة تجريبية لمرحلة رائد</footer>
+<footer class="footer">مكين • جيل قوي أمين — رحلة المراجعة</footer>
 </main>
 <script>
 const questions = [
@@ -76,7 +76,12 @@ const questions = [
 {q:"ما أعظم آثار التوحيد المذكورة في الدرس؟",a:["الفوز بالجنة والنجاة من النار","كثرة المال فقط","الشهرة بين الناس"],c:0},
 {q:"بحسب الدرس، ما العلاقة بين التوحيد والأعمال الصالحة؟",a:["لا علاقة بينهما","التوحيد يدفع المؤمن إلى الأعمال الصالحة والإكثار منها","الأعمال الصالحة تغني عن التوحيد"],c:1}
 ];
-const prizes=["ليك سناك من ماما 🍿","ليك شوكولاتة من ماما 🍫","ليك آيس كريم من ماما 🍦","ليك 10 جنيه هدية من بابا 🎁","بابا يعزمك على عصير 🧃","ليك فشار مخصوص من ماما 🍿","ماما تعملك الساندوتش اللي بتحبه 🥪","ليك قطعة كيك من ماما 🍰"];
+const prizes=[
+"شيكولاتة من ماما 🍫","ساندوتش تحبه من ماما 🥪","قطعة كيك من ماما 🍰","آيس كريم من ماما 🍦","فشار مخصوص من ماما 🍿","ماما تحكي لك حكاية 📖",
+"10 جنيه من بابا 🎁","آيس كريم من بابا 🍦","حاجة حلوة من السوبر ماركت من بابا 🍬","بابا يلعب معك 15 دقيقة ⚽","مشوار ربع ساعة مع بابا 🚶","بابا يقول لك 3 حاجات حلوة بيحبها فيك 💚",
+"قوم احضن ماما وقول لها كلمة حلوة 🤗","بكرة طلبات البيت عليك، ساعد ماما في اللي تحتاجه 🏡","اختار مكان قعدة العيلة 🛋️","حضّر مفاجأة صغيرة لبابا أو ماما 🎁","ساعد أخوك أو أختك في حاجة محتاجينها 🤝","رتّب مكانك بنفسك وخلي ماما تشوف إنجازك ✨","اعمل مشروب تحبه وشاركه مع حد من البيت 🥤","اختار لعبة تلعبها مع إخواتك 🎲","اسأل بابا أو ماما: أقدر أساعدكم في إيه النهارده؟ 💚",
+"نصف ساعة زيادة في نشاطك المفضل بموافقة الأهل ⏰","اختار إفطار بكرة 🍳","اختار الحلوى في المشوار القادم 🍮","دعوة حلوة من ماما 🤲","حضن من ماما وبابا 🤗","شهادة بطل مكين 🏆","مكالمة مع شخص تحبه 📞","بابا يحكي لك موقفًا مضحكًا أو حكاية 😄"
+];
 let name="",idx=0,score=0,chosen=null,prize="",revealed=false;
 const $=id=>document.getElementById(id);
 function show(id){["welcome","home","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
@@ -91,7 +96,7 @@ $("counter").textContent=`السؤال ${idx+1} من 10`;$("quizProgress").style
 const q=questions[idx];$("question").textContent=q.q;$("answers").innerHTML="";
 q.a.forEach((v,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=v;b.onclick=()=>{if(chosen!==null)return;chosen=i;let ok=i===q.c;if(ok)score++;[...$("answers").children].forEach((el,j)=>{if(j===q.c)el.classList.add("correct");else if(j===i)el.classList.add("wrong")});$("feedback").textContent=ok?"إجابة صحيحة، أحسنت!":"ليست هذه الإجابة الصحيحة. راجع الدرس وحاول في المرة القادمة."; $("next").disabled=false};$("answers").appendChild(b)})}
 $("next").onclick=()=>{if(idx<9){idx++;renderQ()}else finish()};
-function finish(){let passed=score>=8;let d=load();d.name=name;d.lastScore=score;d.passed=passed;save(d);$("score").textContent=score+"/10";$("resultIcon").textContent=passed?"🏆":"💪";$("resultTitle").textContent=passed?"أحسنت يا بطل! اجتزت الاختبار":"لسه قدامك فرصة يا بطل";$("resultText").textContent=passed?"نجحت في اختبار درس التوحيد وآثاره على الفرد. اكشف هديتك!": "تحتاج إلى 8 إجابات صحيحة على الأقل للنجاح. راجع الدرس ثم أعد المحاولة."; $("passArea").classList.toggle("hidden",!passed);$("retryArea").classList.toggle("hidden",passed);if(passed)initScratch();show("result")}
+function finish(){let passed=score>=5;let d=load();d.name=name;d.lastScore=score;d.passed=passed;save(d);$("score").textContent=score+"/10";$("resultIcon").textContent=passed?"🏆":"💪";$("resultTitle").textContent=passed?"أحسنت يا بطل! اجتزت الاختبار":"لسه قدامك فرصة يا بطل";$("resultText").textContent=passed?"نجحت في اختبار درس التوحيد وآثاره على الفرد. اكشف هديتك!": "تحتاج إلى 5 إجابات صحيحة على الأقل للنجاح. راجع الدرس ثم أعد المحاولة."; $("passArea").classList.toggle("hidden",!passed);$("retryArea").classList.toggle("hidden",passed);if(passed)initScratch();show("result")}
 $("retry").onclick=()=>{$("beginQuiz").click()};
 $("backHome").onclick=()=>{show("home");refreshHome()};
 function refreshHome(){let d=load();if(d.name){name=d.name;$("hello").textContent="أهلًا يا "+name+"!";$("student").value=name}if(d.passed){$("homeProgress").style.width="100%";$("doneNote").textContent="تم اجتياز الاختبار التجريبي بنجاح."}else{$("homeProgress").style.width="0%";$("doneNote").textContent=""}}
