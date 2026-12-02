@@ -95,7 +95,18 @@ const banks={
 ["من زوج زينب بنت النبي ﷺ؟",["أبو العاص بن الربيع","علي بن أبي طالب","عثمان بن عفان"],0],
 ["من تزوج أم كلثوم رضي الله عنها بعد وفاة أختها رقية؟",["عثمان بن عفان رضي الله عنه","أبو العاص بن الربيع","علي بن أبي طالب"],0]
 ],
-16:[["من موضوعات الدرس؟",["زوجات النبي ﷺ","أمهات الصحابة","زوجات الأنبياء جميعًا"],0]],
+16:[
+["من زوجات النبي ﷺ التي يتناول الدرس سيرتها؟",["خديجة بنت خويلد رضي الله عنها","فاطمة بنت محمد رضي الله عنها","أسماء بنت أبي بكر رضي الله عنها"],0],
+["من أول النساء إيمانًا بالنبي ﷺ؟",["خديجة رضي الله عنها","عائشة رضي الله عنها","حفصة رضي الله عنها"],0],
+["بماذا ساعدت خديجة رضي الله عنها النبي ﷺ في الدعوة؟",["برأيها وجهدها ومالها","بالسفر إلى الحبشة","بالقتال في المعارك"],0],
+["ماذا وفرت خديجة رضي الله عنها للنبي ﷺ في البيت؟",["الهدوء والطمأنينة","التجارة والأسفار","الشهرة بين القبائل"],0],
+["بماذا بشر النبي ﷺ خديجة رضي الله عنها؟",["ببيت في الجنة من قصب لا صخب فيه ولا نصب","بكنز من الذهب في الدنيا","بولاية على مكة"],0],
+["متى توفيت خديجة رضي الله عنها؟",["في مكة في السنة العاشرة من البعثة","في المدينة بعد الهجرة","في الطائف قبل البعثة"],0],
+["من والد حفصة رضي الله عنها؟",["عمر بن الخطاب رضي الله عنه","أبو بكر الصديق رضي الله عنه","عثمان بن عفان رضي الله عنه"],0],
+["من زوج حفصة رضي الله عنها قبل زواجها بالنبي ﷺ؟",["خنيس بن حذافة رضي الله عنه","أبو العاص بن الربيع","زيد بن حارثة"],0],
+["بماذا وصف الكتاب حفصة رضي الله عنها؟",["عابدة صوامة قوامة","كثيرة السفر والتجارة","قائدة للجيوش"],0],
+["من تزوج حفصة رضي الله عنها بعد استشهاد زوجها؟",["النبي ﷺ","علي بن أبي طالب رضي الله عنه","عبد الرحمن بن عوف رضي الله عنه"],0]
+],
 18:[["ما موضوع الدرس؟",["أول من أسلم","أول من هاجر إلى المدينة","أول من بنى المسجد"],0]],
 20:[["أي اسمين يتناولهما الدرس؟",["العليم الحكيم","الغفور الودود","السميع البصير"],0]],
 22:[["من الذين يتناول الدرس موقفهم؟",["المشركون من النبي ﷺ والصحابة","الأنصار من المهاجرين","أهل المدينة من التجار"],0]],
@@ -107,7 +118,7 @@ const banks={
 const state={done:JSON.parse(localStorage.getItem("mumezDone")||"[]"),idx:0,questions:[],answers:[],q:0};
 const $=id=>document.getElementById(id);
 function render(){ $("route").innerHTML="";lessons.forEach((l,i)=>{const open=i===0||state.done.includes(lessons[i-1][0]);const d=document.createElement("div");d.className="lesson"+(open?"":" locked");d.innerHTML='<div class="num">'+(state.done.includes(l[0])?"✓":i+1)+'</div><div style="flex:1"><h3>'+l[1]+'</h3><small>حصة '+l[0]+' • '+l[2]+'</small></div><span>'+(state.done.includes(l[0])?"مكتمل":open?"مفتوح":"مغلق")+'</span>';if(open&&!state.done.includes(l[0]))d.onclick=()=>start(i);$("route").appendChild(d)});$("bar").style.width=(state.done.length/lessons.length*100)+"%";$("progressText").textContent=state.done.length+" من "+lessons.length+" محطة";}
-function start(i){state.idx=i;const id=lessons[i][0];let base=banks[id]||[];if(base.length!==10){alert("اختبار هذا الدرس قيد المراجعة، ولم يُفتح بعد حتى تكتمل أسئلته العشرة الموثقة من الكتاب.");return;}state.questions=[...base];state.answers=[];state.q=0;$("quiz").classList.remove("hidden");$("result").classList.add("hidden");showQ();$("quiz").scrollIntoView({behavior:"smooth"});}
+function start(i){state.idx=i;const id=lessons[i][0];let base=banks[id]||[];if(base.length!==10){alert("اختبار هذا الدرس قيد المراجعة، ولم يُفتح بعد حتى تكتمل أسئلته العشرة الموثقة من الكتاب.");return;}state.questions=base.map(q=>{const pairs=q[1].map((v,j)=>({v,correct:j===q[2]})).sort(()=>Math.random()-.5);return [q[0],pairs.map(x=>x.v),pairs.findIndex(x=>x.correct)];});state.answers=[];state.q=0;$("quiz").classList.remove("hidden");$("result").classList.add("hidden");showQ();$("quiz").scrollIntoView({behavior:"smooth"});}
 function showQ(){const q=state.questions[state.q];$("qmeta").textContent="الدرس "+lessons[state.idx][0]+" • السؤال "+(state.q+1)+" من 10";$("qtitle").textContent=q[0];$("opts").innerHTML="";q[1].forEach((v,i)=>{const b=document.createElement("button");b.className="opt";b.textContent=v;b.onclick=()=>{state.answers[state.q]=i;document.querySelectorAll(".opt").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("next").disabled=false};$("opts").appendChild(b)});$("next").disabled=state.answers[state.q]===undefined;$("next").textContent=state.q===9?"إنهاء الاختبار":"التالي";}
 $("next").onclick=()=>{if(state.answers[state.q]===undefined)return;if(state.q<9){state.q++;showQ()}else finish()};
 function finish(){let score=state.questions.reduce((n,q,i)=>n+(state.answers[i]===q[2]?1:0),0);$("quiz").classList.add("hidden");$("result").classList.remove("hidden");$("score").textContent=score+"/10";if(score>=5){const l=lessons[state.idx];if(!state.done.includes(l[0]))state.done.push(l[0]);localStorage.setItem("mumezDone",JSON.stringify(state.done));const p=prizes[Math.floor(Math.random()*prizes.length)];$("resultTitle").textContent="أحسنت! اجتزت الاختبار";$("resultMsg").textContent="فتحت طريقك إلى المحطة التالية."; $("prize").textContent=p;$("prize").dataset.value=p;$("share").disabled=false;$("share").onclick=()=>{const msg="إنجاز جديد في رواق مكين | مميز فـ1 🎉\nالدرس: "+l[1]+"\nالنتيجة: "+score+"/10\nالمكافأة: "+p;location.href="https://t.me/share/url?url="+encodeURIComponent("https://ayatccenter.github.io/Makeen_raed/mumez_f1/")+"&text="+encodeURIComponent(msg)};render()}else{$("resultTitle").textContent="حاول مرة أخرى";$("resultMsg").textContent="تحتاج إلى 5 إجابات صحيحة على الأقل لفتح المحطة التالية.";$("prize").textContent="راجع الدرس ثم أعد الاختبار.";$("share").disabled=true;} $("result").scrollIntoView({behavior:"smooth"});}
