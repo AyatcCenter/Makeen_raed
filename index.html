@@ -56,6 +56,7 @@ button.secondary{background:#e8f0ed;color:var(--navy)}button:disabled{opacity:.4
 <div class="resultIcon" id="resultIcon">🌟</div><h2 id="resultTitle" style="text-align:center"></h2><div class="score" id="score"></div><p class="sub" id="resultText" style="text-align:center"></p>
 <div id="passArea" class="hidden"><h3 style="text-align:center;color:var(--navy)">بطاقة مكافأتك 🎁</h3><p class="note" style="text-align:center">اسحب بإصبعك أو حرّك المؤشر على البطاقة لاكتشاف هديتك.</p>
 <div class="scratchWrap"><div class="prize" id="prize"></div><canvas id="scratch"></canvas></div>
+<button class="secondary full" id="revealPrize" type="button">اكشف الهدية إذا تعذّر الكشط</button>
 <button class="full" id="share" disabled>مشاركة النتيجة على تليجرام</button>
 <p class="small" style="text-align:center">ستُفتح رسالة جاهزة، ويمكنك اختيار المجموعة وإرسالها بنفسك.</p></div>
 <div id="retryArea" class="hidden"><button class="full" id="retry">أعد المحاولة</button></div>
@@ -286,9 +287,25 @@ function finish(){let passed=score>=5;let d=load();d.name=name;d.lastScore=score
 $("retry").onclick=()=>startLesson(activeLesson);
 $("backHome").onclick=()=>{show("home");refreshHome()};
 function refreshHome(){let d=load();if(d.name){name=d.name;$("hello").textContent="أهلًا يا "+name+"!";$("student").value=name}const completed=d.completed||[];const next=routeLessons.find(x=>!completed.includes(x[0]));const pct=Math.round(completed.length/routeLessons.length*100);$("homeProgress").style.width=pct+"%";$("doneNote").textContent=`أنجزت ${completed.length} من ${routeLessons.length} محطة.`;const path=$("lessonPath");path.innerHTML="";routeLessons.forEach((item,i)=>{const [no,title,subject]=item;const done=completed.includes(no),open=next&&next[0]===no;const el=document.createElement("div");el.className="pathItem "+(done?"done":open?"current":"locked");const num=document.createElement("span");num.className="num";num.textContent=done?"✓":String(i+1);const info=document.createElement("div");info.innerHTML=`<strong>${title}</strong><div class="meta">الحصة ${no} • ${subject}</div>`;el.append(num,info);if(lessons.some(l=>l.no===no)){const b=document.createElement("button");b.textContent=done?"مراجعة الاختبار":open?"ابدأ الاختبار":"مغلق";b.disabled=!done&&!open;b.onclick=()=>startLesson(no);el.append(b)}else{const b=document.createElement("button");b.textContent="قريبًا";b.disabled=true;el.append(b)}path.append(el)})}
-function initScratch(){const p=prizes[Math.floor(Math.random()*prizes.length)];prize=p;$("prize").textContent=p;revealed=false;let c=$("scratch"),box=c.parentElement,ctx=c.getContext("2d");c.width=box.clientWidth*devicePixelRatio;c.height=box.clientHeight*devicePixelRatio;c.style.width=box.clientWidth+"px";c.style.height=box.clientHeight+"px";ctx.scale(devicePixelRatio,devicePixelRatio);ctx.fillStyle="#9db9b4";ctx.fillRect(0,0,box.clientWidth,box.clientHeight);ctx.fillStyle="#164f63";ctx.font="bold 19px Tahoma";ctx.textAlign="center";ctx.fillText("اكشط هنا واكتشف هديتك",box.clientWidth/2,box.clientHeight/2);ctx.globalCompositeOperation="destination-out";
-let drawing=false;function scratch(e){if(!drawing)return;let r=c.getBoundingClientRect(),x=(e.clientX-r.left),y=(e.clientY-r.top);ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();let data=ctx.getImageData(0,0,c.width,c.height).data,clear=0;for(let i=3;i<data.length;i+=4)if(data[i]<20)clear++;if(clear/(data.length/4)>.22&&!revealed){revealed=true;c.style.opacity="0";c.style.pointerEvents="none";$("share").disabled=false;$("share").textContent="مشاركة النتيجة على تليجرام ✓"}}
-c.onpointerdown=e=>{drawing=true;c.setPointerCapture(e.pointerId);scratch(e)};c.onpointermove=scratch;c.onpointerup=()=>drawing=false;c.onpointercancel=()=>drawing=false}
+function revealPrize(){if(revealed)return;revealed=true;const canvas=$("scratch");canvas.style.opacity="0";canvas.style.pointerEvents="none";$("share").disabled=false;$("share").textContent="مشاركة النتيجة على تليجرام ✓";$("revealPrize").classList.add("hidden")}
+function initScratch(){
+ const p=prizes[Math.floor(Math.random()*prizes.length)];prize=p;$("prize").textContent=p;revealed=false;
+ const c=$("scratch"),box=c.parentElement,ctx=c.getContext("2d"),dpr=Math.max(1,window.devicePixelRatio||1);
+ $("share").disabled=true;$("share").textContent="مشاركة النتيجة على تليجرام";$("revealPrize").classList.remove("hidden");
+ c.width=Math.round(box.clientWidth*dpr);c.height=Math.round(box.clientHeight*dpr);c.style.width=box.clientWidth+"px";c.style.height=box.clientHeight+"px";
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalCompositeOperation="source-over";ctx.fillStyle="#9db9b4";ctx.fillRect(0,0,box.clientWidth,box.clientHeight);
+ ctx.fillStyle="#164f63";ctx.font="bold 19px Tahoma";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("اكشط هنا واكتشف هديتك",box.clientWidth/2,box.clientHeight/2);
+ ctx.globalCompositeOperation="destination-out";
+ let drawing=false,last=null,distance=0;
+ function scratch(e){if(!drawing||revealed)return;const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ if(last)distance+=Math.hypot(x-last.x,y-last.y);last={x,y};ctx.beginPath();ctx.arc(x,y,24,0,Math.PI*2);ctx.fill();
+ if(distance>Math.max(260,box.clientWidth*1.25))revealPrize();
+ }
+ c.onpointerdown=e=>{if(revealed)return;drawing=true;last=null;distance=0;try{c.setPointerCapture(e.pointerId)}catch(_){}scratch(e);e.preventDefault()};
+ c.onpointermove=e=>{scratch(e);if(drawing)e.preventDefault()};
+ c.onpointerup=()=>{drawing=false;last=null};c.onpointercancel=()=>{drawing=false;last=null};
+}
+$("revealPrize").onclick=revealPrize;
 $("share").onclick=()=>{
 const message=`نتيجة الطالب: ${name}
 المرحلة: رائد
