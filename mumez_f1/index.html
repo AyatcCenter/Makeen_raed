@@ -24,7 +24,11 @@ const lessons=[
 [11,"أركان الإسلام","أعرف ديني"],
 [12,"اسم الله الوهاب","أعرف ديني"],
 [13,"اسم الله الخالق البارئ المصور","أعرف ديني"],
-[14,"اسم الله العليم الحكيم","أعرف ديني"]
+[14,"اسم الله العليم الحكيم","أعرف ديني"],
+[15,"اسم الله الحافظ","أعرف ديني"],
+[16,"زوجات النبي ﷺ","حياة النبي ﷺ وشمائله"],
+[17,"اسم الله الرحمن الرحيم","أعرف ديني"],
+[18,"أول من أسلم رضي الله عنهم","حياة النبي ﷺ وشمائله"]
 ];
 const prizes=["بطاقة بطل رواق مكين 🏆","اختيار نشاط عائلي 🎲","هدية مفاجأة من الأسرة 🎁","وقت إضافي لنشاطك المفضل ⏰","كلمة تقدير من الأسرة 💚"];
 const banks={
@@ -195,11 +199,35 @@ const banks={
 ["ما أثر الإيمان باسم الله العليم؟",["الحياء من الله ومراقبته","الجرأة على المعصية","الاغترار بإخفاء العمل عن الناس"],0],
 ["أي عبارة صحيحة في علم الله؟",["يعلم ما كان وما يكون وما لا يكون لو كان كيف يكون","يعلم ما يراه الناس فقط","يعلم بعض الأمور دون بعض"],0],
 ["كيف يجمع المؤمن بين الإيمان بالعلم والحكمة؟",["يثق بعلم الله وحكمته ويطيعه","يعترض على كل ما لا يفهمه","يظن أن تدبيره أكمل من تدبير الله"],0]
+],
+15:[
+["ما معنى اسم الله الحفيظ؟",["الذي يحفظ خلقه وأعمالهم","الذي يحتاج إلى من يحفظه","الذي ينسى أعمال العباد"],0],
+["من الذي يحفظ السماوات والأرض؟",["الله تعالى","الناس","الملائكة استقلالًا"],0],
+["ما الذي تكفل الله بحفظه من التحريف؟",["القرآن الكريم","كل كلام البشر","كتب الناس"],0],
+["كيف يتصرف المؤمن إذا علم أن الله مطلع عليه؟",["يراقب الله في السر والعلن","يخشى الناس فقط","يترك العمل"],0],
+["بماذا يستعين المسلم لطلب الحفظ؟",["بالله تعالى مع الأخذ بالأسباب","بالحظ وحده","بالمخلوق استقلالًا"],0],
+["ما أثر الإيمان باسم الله الحفيظ؟",["الطمأنينة والتوكل والطاعة","الغفلة","ترك الأسباب"],0],
+["من الذي يعلم أعمال العباد ويحفظها عليهم؟",["الله تعالى","الناس فقط","لا أحد"],0],
+["ماذا يفعل المسلم عند نيل نعمة الحفظ والرعاية؟",["يشكر الله","يغتر بنفسه","ينسى المنعم"],0],
+["هل يخفى على الله شيء من أحوال خلقه؟",["لا يخفى عليه شيء","يخفى عليه السر","يعلم الظاهر فقط"],0],
+["ما السلوك الصحيح مع الإيمان بحفظ الله؟",["الاستقامة ومراقبة الله","الإصرار على المعصية","ترك الدعاء"],0]
+],
+16:[
+["من أول زوجات النبي ﷺ؟",["خديجة بنت خويلد رضي الله عنها","عائشة رضي الله عنها","حفصة رضي الله عنها"],0],
+["بماذا وصف القرآن زوجات النبي ﷺ؟",["أمهات المؤمنين","أمهات المهاجرين","بنات المؤمنين"],0],
+["من زوجات النبي ﷺ ابنة أبي بكر الصديق؟",["عائشة رضي الله عنها","صفية رضي الله عنها","ميمونة رضي الله عنها"],0],
+["من زوجات النبي ﷺ ابنة عمر بن الخطاب؟",["حفصة رضي الله عنها","سودة رضي الله عنها","جويرية رضي الله عنها"],0],
+["ما واجب المسلم تجاه أمهات المؤمنين؟",["محبتهن وتوقيرهن والترضي عنهن","انتقاصهن","الطعن فيهن"],0],
+["من الزوجة التي آزرت النبي ﷺ في بداية الوحي؟",["خديجة رضي الله عنها","حفصة رضي الله عنها","ميمونة رضي الله عنها"],0],
+["ما اللقب الذي يطلق على زوجات النبي ﷺ؟",["أمهات المؤمنين","أمهات الأنصار","أمهات المهاجرين"],0],
+["أي خلق نتعلمه من سير أمهات المؤمنين؟",["الصبر والعلم والعبادة","الغرور","ترك التعلم"],0],
+["كيف نذكر أمهات المؤمنين؟",["بالخير والترضي عنهن","بالسخرية","بالانتقاص"],0],
+["لماذا نتعلم سير أمهات المؤمنين؟",["للاقتداء بفضلهن ومعرفة مكانتهن","للتسلية فقط","للمفاخرة بالأنساب"],0]
 ]
 };
 const state={done:JSON.parse(localStorage.getItem("mumezDone")||"[]"),idx:0,questions:[],answers:[],q:0};
 const $=id=>document.getElementById(id);
-function render(){$("route").innerHTML="";lessons.forEach((l,i)=>{const soon=l[3]==="soon";const open=!soon&&(i===0||state.done.includes(lessons[i-1][0]));const d=document.createElement("div");d.className="lesson"+((open||soon)?"":" locked");d.innerHTML='<div class="num">'+(state.done.includes(l[0])?"✓":i+1)+'</div><div style="flex:1"><h3>'+l[1]+'</h3><small>حصة '+l[0]+' • '+l[2]+'</small></div><span>'+(soon?"قريبًا":state.done.includes(l[0])?"مكتمل":open?"مفتوح":"مغلق")+'</span>';if(open&&!state.done.includes(l[0]))d.onclick=()=>start(i);$("route").appendChild(d)});$("bar").style.width=(state.done.length/14*100)+"%";$("progressText").textContent=state.done.length+" من 14 درسًا";}
+function render(){$("route").innerHTML="";lessons.forEach((l,i)=>{const soon=l[3]==="soon";const open=!soon&&(i===0||state.done.includes(lessons[i-1][0]));const d=document.createElement("div");d.className="lesson"+((open||soon)?"":" locked");d.innerHTML='<div class="num">'+(state.done.includes(l[0])?"✓":i+1)+'</div><div style="flex:1"><h3>'+l[1]+'</h3><small>حصة '+l[0]+' • '+l[2]+'</small></div><span>'+(soon?"قريبًا":state.done.includes(l[0])?"مكتمل":open?"مفتوح":"مغلق")+'</span>';if(open&&!state.done.includes(l[0]))d.onclick=()=>start(i);$("route").appendChild(d)});$("bar").style.width=(state.done.length/18*100)+"%";$("progressText").textContent=state.done.length+" من 18 درسًا";}
 function start(i){const studentName=$("studentName").value.trim();if(!studentName){$("nameHint").textContent="من فضلك اكتب اسمك أولًا."; $("studentName").focus();return;}localStorage.setItem("mumezStudentName",studentName);state.idx=i;const id=lessons[i][0];let base=banks[id]||[];if(base.length!==10){alert("اختبار هذا الدرس قيد المراجعة، ولم يُفتح بعد حتى تكتمل أسئلته العشرة الموثقة من الكتاب.");return;}state.questions=base.map(q=>{const pairs=q[1].map((v,j)=>({v,correct:j===q[2]})).sort(()=>Math.random()-.5);return [q[0],pairs.map(x=>x.v),pairs.findIndex(x=>x.correct)];});state.answers=[];state.q=0;$("quiz").classList.remove("hidden");$("result").classList.add("hidden");showQ();$("quiz").scrollIntoView({behavior:"smooth"});}
 function showQ(){const q=state.questions[state.q];$("qmeta").textContent="الدرس "+lessons[state.idx][0]+" • السؤال "+(state.q+1)+" من 10";$("qtitle").textContent=q[0];$("opts").innerHTML="";q[1].forEach((v,i)=>{const b=document.createElement("button");b.className="opt";b.textContent=v;b.onclick=()=>{state.answers[state.q]=i;document.querySelectorAll(".opt").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("next").disabled=false};$("opts").appendChild(b)});$("next").disabled=state.answers[state.q]===undefined;$("next").textContent=state.q===9?"إنهاء الاختبار":"التالي";}
 $("next").onclick=()=>{if(state.answers[state.q]===undefined)return;if(state.q<9){state.q++;showQ()}else finish()};
