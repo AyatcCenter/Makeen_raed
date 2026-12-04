@@ -63,14 +63,18 @@ body{background:linear-gradient(115deg,#e9f3fa 0%,#f3f5fb 100%)!important}
 }
 
 :root,body,body *{font-family:'IBM Plex Sans Arabic',sans-serif!important}
+
+.timer-box{display:flex!important;visibility:visible!important;position:sticky;top:8px;z-index:5;box-shadow:0 3px 12px #315f7612}
+.points-board{display:flex!important;visibility:visible!important;min-height:54px}
 </style></head>
 <body><main class="wrap">
 <header class="hero-card"><div class="hero-message">رحلة الاستدراك والمراجعة</div><div class="hero-copy"><img class="hero-logo" src="IMG_20261204_120557_082.png" alt="شعار رواق مكين"><span class="hero-level">رائد المستوى 1</span></div></header>
 <section id="welcome" class="student-card">
 <div class="student-grid"><div><label for="student">اسم الطالب</label><input id="student" maxlength="70" placeholder="اكتب اسمك هنا"><button class="full" id="start" style="margin-top:12px">ابدأ الرحلة</button></div><div class="student-progress"><span>تقدمك في المسار</span><div class="progress"><span></span></div></div></div>
 </section>
-<section class="points-board" style="max-width:956px;margin:0 auto 18px;padding:14px 22px;background:#fff;border:1px solid #dce8ee;border-radius:18px;display:flex;justify-content:space-between;align-items:center;color:#315f76;font-weight:700"><span>لوحة نقاطك</span><strong><span id="totalPointsDisplay">0</span> نقطة</strong></section>
+
 <section id="home" class="hidden">
+<section class="points-board" style="max-width:956px;margin:0 auto 18px;padding:14px 22px;background:#fff;border:1px solid #dce8ee;border-radius:18px;display:flex;justify-content:space-between;align-items:center;color:#315f76;font-weight:700"><span>لوحة نقاطك</span><strong><span id="totalPointsDisplay">0</span> نقطة</strong></section>
 <div class="card"><div class="eyebrow">مسارك الحالي</div><h2 id="hello">أهلًا!</h2><p class="sub">اختر الدرس المتاح وابدأ الاختبار بعد مراجعته من كتابك.</p>
 <div class="progress"><span id="homeProgress"></span></div><div class="row space"><span class="small">تقدمك في الاستدراك</span><span class="lessonNo">محطاتك التعليمية</span></div></div>
 <div class="card"><div class="row space"><h2 style="margin:0">طريق الاستدراك</h2><span class="lessonNo">من الأسبوع العاشر فصاعدًا</span></div>
@@ -329,16 +333,11 @@ function initScratch(){
  $("share").textContent="شارك على مجموعتك على تليجرام";
 }
 $("share").onclick=()=>{
-const message=`إنجاز جديد في رواق مكين 🏆
-الطالب: ${name}
-المسار: رائد المستوى 1
-الدرس: ${lessons.find(x=>x.no===activeLesson).title}
-النتيجة: ${score}/10
-الوقت المستغرق: ${formatElapsed(elapsedSeconds)}
-مكافأة السرعة: ${speedBonus} نقطة
-نقاط هذا الاختبار: ${earnedPoints}
-إجمالي النقاط: ${totalPoints}
-المكافأة: ${prize}`;
+const message=`إنجاز الطالب في رواق مكين 🏆
+اسم الطالب: ${name}
+اسم الدرس: ${lessons.find(x=>x.no===activeLesson).title}
+المكافأة: ${prize}
+إجمالي النقاط: ${totalPoints} نقطة`;
 const shareUrl=`https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(message)}`;
 window.location.href=shareUrl;
 };
