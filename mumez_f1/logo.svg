@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
-<defs><linearGradient id="b" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#4d91b5"/><stop offset="1" stop-color="#286a91"/></linearGradient></defs>
-<g text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-weight="700">
-<text x="450" y="150" font-size="94" fill="#7fc5c1">رواق</text>
-<text x="450" y="330" font-size="230" fill="url(#b)">مكين</text>
-<text x="610" y="420" font-size="52" fill="#7fc5c1">جيل قوي أمين</text>
-</g></svg>
