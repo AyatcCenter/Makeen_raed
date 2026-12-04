@@ -327,11 +327,16 @@ function initScratch(){
  $("share").textContent="شارك على مجموعتك على تليجرام";
 }
 $("share").onclick=()=>{
-const message=`نتيجة الطالب: ${name}
-المرحلة: رائد
+const message=`إنجاز جديد في رواق مكين 🏆
+الطالب: ${name}
+المسار: رائد المستوى 1
 الدرس: ${lessons.find(x=>x.no===activeLesson).title}
-الدرجة: ${score}/10
-الجائزة: ${prize}`;
+النتيجة: ${score}/10
+الوقت المستغرق: ${formatElapsed(elapsedSeconds)}
+مكافأة السرعة: ${speedBonus} نقطة
+نقاط هذا الاختبار: ${earnedPoints}
+إجمالي النقاط: ${totalPoints}
+المكافأة: ${prize}`;
 const shareUrl=`https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(message)}`;
 window.location.href=shareUrl;
 };
