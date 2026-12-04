@@ -5,6 +5,9 @@
 <meta name="theme-color" content="#145b70">
 <title>مكين | استدراك رائد</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+*{font-family:'IBM Plex Sans Arabic',sans-serif!important}
+
 :root{--navy:#15566d;--teal:#6ca7a4;--cream:#f6f3eb;--ink:#244653;--muted:#71858a;--line:#dce5df;--gold:#d4ad62}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f7f4ec,#eaf1ed);color:var(--ink);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
 .wrap{max-width:760px;margin:auto;padding:18px 14px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 18px}
@@ -58,6 +61,8 @@ body{background:linear-gradient(115deg,#e9f3fa 0%,#f3f5fb 100%)!important}
 .student-progress{display:flex;align-items:center;gap:12px;text-align:right}
 .student-progress .progress{flex:1;margin:0}
 }
+
+:root,body,body *{font-family:'IBM Plex Sans Arabic',sans-serif!important}
 </style></head>
 <body><main class="wrap">
 <header class="hero-card"><div class="hero-message">رحلة الاستدراك والمراجعة</div><div class="hero-copy"><img class="hero-logo" src="IMG_20261204_120557_082.png" alt="شعار رواق مكين"><span class="hero-level">رائد المستوى 1</span></div></header>
@@ -73,7 +78,7 @@ body{background:linear-gradient(115deg,#e9f3fa 0%,#f3f5fb 100%)!important}
 </section>
 <section id="quiz" class="card hidden">
 <div class="row space"><span class="lessonNo">خاص بمرحلة رائد</span><span class="small" id="counter">السؤال 1 من 10</span></div>
-<h2 id="quizTitle">التوحيد وآثاره على الفرد</h2><div class="progress"><span id="quizProgress"></span></div>
+<h2 id="quizTitle">التوحيد وآثاره على الفرد</h2><div class="timer-box" style="display:flex;justify-content:space-between;align-items:center;background:#edf5f7;border:1px solid #d8e8eb;border-radius:12px;padding:10px 14px;margin:12px 0;color:#24586a;font-weight:700"><span>الوقت المستغرق</span><span id="quizTimer" dir="ltr">00:00</span></div><div class="progress"><span id="quizProgress"></span></div>
 <div class="question" id="question"></div><div class="answers" id="answers"></div>
 <div class="row space" style="margin-top:18px"><span class="small" id="feedback">اختر إجابة واحدة.</span><button id="next" disabled>التالي</button></div>
 </section>
@@ -293,7 +298,7 @@ const prizes=[
 "قوم احضن ماما وقول لها كلمة حلوة 🤗","بكرة طلبات البيت عليك، ساعد ماما في اللي تحتاجه 🏡","اختار مكان قعدة العيلة 🛋️","حضّر مفاجأة صغيرة لبابا أو ماما 🎁","ساعد أخوك أو أختك في حاجة محتاجينها 🤝","رتّب مكانك بنفسك وخلي ماما تشوف إنجازك ✨","اعمل مشروب تحبه وشاركه مع حد من البيت 🥤","اختار لعبة تلعبها مع إخواتك 🎲","اسأل بابا أو ماما: أقدر أساعدكم في إيه النهارده؟ 💚",
 "نصف ساعة زيادة في نشاطك المفضل بموافقة الأهل ⏰","اختار إفطار بكرة 🍳","اختار الحلوى في المشوار القادم 🍮","دعوة حلوة من ماما 🤲","حضن من ماما وبابا 🤗","شهادة بطل مكين 🏆","مكالمة مع شخص تحبه 📞","بابا يحكي لك موقفًا مضحكًا أو حكاية 😄"
 ];
-let name="",idx=0,score=0,chosen=null,prize="",revealed=false;
+let name="",idx=0,score=0,chosen=null,prize="",revealed=false,quizStartedAt=0,quizTimerInterval=null,elapsedSeconds=0,earnedPoints=0,speedBonus=0,totalPoints=0;
 const $=id=>document.getElementById(id);
 function show(id){["welcome","home","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
 function load(){try{return JSON.parse(localStorage.getItem("makeenRaed")||"{}")}catch(e){return {}}}
@@ -301,13 +306,16 @@ function save(data){localStorage.setItem("makeenRaed",JSON.stringify(data))}
 function enter(){name=$("student").value.trim();if(!name){$("student").focus();return}save({...load(),name});$("hello").textContent="أهلًا يا "+name+"!";show("home")}
 $("start").onclick=enter;
 $("student").addEventListener("keydown",e=>{if(e.key==="Enter")enter()});
-function startLesson(no){const l=lessons.find(x=>x.no===no);if(!l)return;activeLesson=no;questions=l.questions;idx=0;score=0;$("quizTitle").textContent=l.title;renderQ();show("quiz")}
+function startLesson(no){const l=lessons.find(x=>x.no===no);if(!l)return;activeLesson=no;questions=l.questions;idx=0;score=0;quizStartedAt=Date.now();elapsedSeconds=0;clearInterval(quizTimerInterval);updateQuizTimer();quizTimerInterval=setInterval(updateQuizTimer,1000);$("quizTitle").textContent=l.title;renderQ();show("quiz")}
+function updateQuizTimer(){if(!quizStartedAt)return;elapsedSeconds=Math.floor((Date.now()-quizStartedAt)/1000);const m=String(Math.floor(elapsedSeconds/60)).padStart(2,"0"),sec=String(elapsedSeconds%60).padStart(2,"0");$("quizTimer").textContent=m+":"+sec;}
+function formatElapsed(sec){return sec<60?sec+" ثانية":Math.floor(sec/60)+" دقيقة"+(sec%60?" و"+(sec%60)+" ثانية":"")}
+function speedPoints(sec){return sec<=60?30:sec<=90?25:sec<=120?20:sec<=180?15:sec<=240?10:sec<=300?5:0}
 function renderQ(){chosen=null;$("next").disabled=true;$("feedback").textContent="اختر إجابة واحدة.";
 $("counter").textContent=`السؤال ${idx+1} من 10`;$("quizProgress").style.width=(idx*10)+"%";
 const q=questions[idx];$("question").textContent=q.q;$("answers").innerHTML="";
 q.a.forEach((v,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=v;b.onclick=()=>{if(chosen!==null)return;chosen=i;let ok=i===q.c;if(ok)score++;[...$("answers").children].forEach((el,j)=>{if(j===q.c)el.classList.add("correct");else if(j===i)el.classList.add("wrong")});$("feedback").textContent=ok?"إجابة صحيحة، أحسنت!":"ليست هذه الإجابة الصحيحة. راجع الدرس وحاول في المرة القادمة."; $("next").disabled=false};$("answers").appendChild(b)})}
 $("next").onclick=()=>{if(idx<9){idx++;renderQ()}else finish()};
-function finish(){let passed=score>=5;let d=load();d.name=name;d.lastScore=score;d.completed=d.completed||[];if(passed&&!d.completed.includes(activeLesson))d.completed.push(activeLesson);save(d);$("score").textContent=score+"/10";$("resultIcon").textContent=passed?"🏆":"💪";$("resultTitle").textContent=passed?"أحسنت يا بطل! اجتزت الاختبار":"لسه قدامك فرصة يا بطل";$("resultText").textContent=passed?"اجتزت اختبار "+lessons.find(x=>x.no===activeLesson).title+" بنجاح. اكشف هديتك!": "تحتاج إلى 5 إجابات صحيحة على الأقل للنجاح. راجع الدرس ثم أعد المحاولة."; $("passArea").classList.toggle("hidden",!passed);$("retryArea").classList.toggle("hidden",passed);if(passed)initScratch();show("result")}
+function finish(){clearInterval(quizTimerInterval);updateQuizTimer();let passed=score>=5;speedBonus=speedPoints(elapsedSeconds);earnedPoints=score*10+speedBonus;const pointsKey="makeenPoints:"+name;totalPoints=(Number(localStorage.getItem(pointsKey))||0)+earnedPoints;localStorage.setItem(pointsKey,String(totalPoints));let d=load();d.totalPoints=totalPoints;d.name=name;d.lastScore=score;d.completed=d.completed||[];if(passed&&!d.completed.includes(activeLesson))d.completed.push(activeLesson);save(d);$("score").textContent=score+"/10";$("resultIcon").textContent=passed?"🏆":"💪";$("resultTitle").textContent=passed?"أحسنت يا بطل! اجتزت الاختبار":"لسه قدامك فرصة يا بطل";$("resultText").textContent=(passed?"اجتزت اختبار "+lessons.find(x=>x.no===activeLesson).title+" بنجاح. اكشف هديتك! ":"تحتاج إلى 5 إجابات صحيحة على الأقل للنجاح. راجع الدرس ثم أعد المحاولة. ")+"\nالوقت: "+formatElapsed(elapsedSeconds)+" | نقاط الإجابات: "+(score*10)+" | مكافأة السرعة: "+speedBonus+" | نقاط هذا الاختبار: "+earnedPoints+" | مجموع نقاطك: "+totalPoints; $("passArea").classList.toggle("hidden",!passed);$("retryArea").classList.toggle("hidden",passed);if(passed)initScratch();show("result")}
 $("retry").onclick=()=>startLesson(activeLesson);
 $("backHome").onclick=()=>{show("home");refreshHome()};
 function refreshHome(){let d=load();if(d.name){name=d.name;$("hello").textContent="أهلًا يا "+name+"!";$("student").value=name}const completed=d.completed||[];const next=routeLessons.find(x=>!completed.includes(x[0]));const pct=Math.round(completed.length/routeLessons.length*100);$("homeProgress").style.width=pct+"%";$("doneNote").textContent=`أنجزت ${completed.length} من ${routeLessons.length} محطة.`;const path=$("lessonPath");path.innerHTML="";routeLessons.forEach((item,i)=>{const [no,title,subject]=item;const done=completed.includes(no),open=next&&next[0]===no;const el=document.createElement("div");el.className="pathItem "+(done?"done":open?"current":"locked");const num=document.createElement("span");num.className="num";num.textContent=done?"✓":String(i+1);const info=document.createElement("div");info.innerHTML=`<strong>${title}</strong><div class="meta">الحصة ${no} • ${subject}</div>`;el.append(num,info);if(lessons.some(l=>l.no===no)){const b=document.createElement("button");b.textContent=done?"مراجعة الاختبار":open?"ابدأ الاختبار":"مغلق";b.disabled=!done&&!open;b.onclick=()=>startLesson(no);el.append(b)}else{const b=document.createElement("button");b.textContent="قريبًا";b.disabled=true;el.append(b)}path.append(el)})}
