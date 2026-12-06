@@ -368,7 +368,38 @@ $("next").onclick=()=>{if(idx<9){idx++;renderQ()}else finish()};
 function finish(){clearInterval(quizTimerInterval);updateQuizTimer();let passed=score>=5;speedBonus=speedPoints(elapsedSeconds);earnedPoints=score*10+speedBonus;const pointsKey="makeenPoints:"+name;totalPoints=(Number(localStorage.getItem(pointsKey))||0)+earnedPoints;localStorage.setItem(pointsKey,String(totalPoints));updatePointsBoard();let d=load();d.totalPoints=totalPoints;d.name=name;d.lastScore=score;d.completed=d.completed||[];if(passed&&!d.completed.includes(activeLesson))d.completed.push(activeLesson);save(d);$("score").textContent=score+"/10";$("resultIcon").textContent=passed?"🏆":"💪";$("resultTitle").textContent=passed?"أحسنت يا بطل! اجتزت الاختبار":"لسه قدامك فرصة يا بطل";$("resultText").textContent=(passed?"اجتزت اختبار "+lessons.find(x=>x.no===activeLesson).title+" بنجاح. اكشف هديتك! ":"تحتاج إلى 5 إجابات صحيحة على الأقل للنجاح. راجع الدرس ثم أعد المحاولة. ")+"\nالوقت: "+formatElapsed(elapsedSeconds)+" | نقاط الإجابات: "+(score*10)+" | مكافأة السرعة: "+speedBonus+" | نقاط هذا الاختبار: "+earnedPoints+" | مجموع نقاطك: "+totalPoints; $("passArea").classList.toggle("hidden",!passed);$("retryArea").classList.toggle("hidden",passed);if(passed)initScratch();show("result")}
 $("retry").onclick=()=>startLesson(activeLesson);
 $("backHome").onclick=()=>{show("home");refreshHome()};
-function refreshHome(){let d=load();if(d.name){name=d.name;$("hello").textContent="أهلًا يا "+name+"!";$("student").value=name}const completed=d.completed||[];const next=routeLessons.find(x=>!completed.includes(x[0]));const pct=Math.round(completed.length/routeLessons.length*100);$("homeProgress").style.width=pct+"%";$("doneNote").textContent=`أنجزت ${completed.length} من ${routeLessons.length} محطة.`;const path=$("lessonPath");path.innerHTML="";routeLessons.forEach((item,i)=>{const [no,title,subject]=item;const done=completed.includes(no),open=([52,53,54,55].includes(no))||(next&&next[0]===no);const el=document.createElement("div");el.className="pathItem "+(done?"done":open?"current":"locked");const num=document.createElement("span");num.className="num";num.textContent=done?"✓":String(i+1);const info=document.createElement("div");info.innerHTML=`<strong>${title}</strong><div class="meta">الحصة ${no} • ${subject}</div>`;el.append(num,info);if(lessons.some(l=>l.no===no)){const b=document.createElement("button");b.type="button";b.textContent=done?"مراجعة الاختبار":open?"ابدأ الاختبار":"مغلق";b.disabled=!done&&!open;b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();startLesson(Number(no))});el.addEventListener("click",function(e){if(e.target!==b)startLesson(Number(no))});el.append(b)}else{const b=document.createElement("button");b.type="button";b.textContent="قريبًا";b.disabled=true;el.append(b)}path.append(el)})}
+function refreshHome(){
+let d=load();
+if(d.name){name=d.name;$("hello").textContent="أهلًا يا "+name+"!";$("student").value=name}
+const completed=d.completed||[];
+const next=routeLessons.find(x=>!completed.includes(x[0]));
+const pct=Math.round(completed.length/routeLessons.length*100);
+$("homeProgress").style.width=pct+"%";
+$("doneNote").textContent=`أنجزت ${completed.length} من ${routeLessons.length} محطة.`;
+const path=$("lessonPath");
+path.innerHTML="";
+routeLessons.forEach((item,i)=>{
+ const no=item[0],title=item[1],subject=item[2];
+ const done=completed.includes(no),open=([52,53,54,55].includes(no))||(next&&next[0]===no);
+ const el=document.createElement("div");
+ el.className="pathItem "+(done?"done":open?"current":"locked");
+ const num=document.createElement("span");num.className="num";num.textContent=done?"✓":String(i+1);
+ const info=document.createElement("div");info.innerHTML=`<strong>${title}</strong><div class="meta">الحصة ${no} • ${subject}</div>`;
+ el.append(num,info);
+ if(lessons.some(l=>l.no===no)){
+  const b=document.createElement("button");
+  b.type="button";
+  b.textContent=done?"مراجعة الاختبار":open?"ابدأ الاختبار":"مغلق";
+  b.disabled=!done&&!open;
+  b.setAttribute("data-lesson",String(no));
+  b.onclick=function(){startLesson(parseInt(this.getAttribute("data-lesson"),10));};
+  el.append(b);
+ }else{
+  const b=document.createElement("button");b.type="button";b.textContent="قريبًا";b.disabled=true;el.append(b);
+ }
+ path.append(el);
+});
+}
 function initScratch(){
  prize=prizes[Math.floor(Math.random()*prizes.length)];
  $("prize").textContent=prize;
