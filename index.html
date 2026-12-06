@@ -355,7 +355,7 @@ function save(data){localStorage.setItem("makeenRaed",JSON.stringify(data))}
 function enter(){name=$("student").value.trim();if(!name){$("student").focus();return}save({...load(),name});updatePointsBoard();$("hello").textContent="أهلًا يا "+name+"!";show("home")}
 $("start").onclick=enter;
 $("student").addEventListener("keydown",e=>{if(e.key==="Enter")enter()});
-function startLesson(no){const l=lessons.find(x=>x.no===no);if(!l)return;activeLesson=no;questions=l.questions;idx=0;score=0;quizStartedAt=Date.now();elapsedSeconds=0;clearInterval(quizTimerInterval);updateQuizTimer();quizTimerInterval=setInterval(updateQuizTimer,1000);$("quizTitle").textContent=l.title;renderQ();show("quiz")}
+function startLesson(no){no=Number(no);const l=lessons.find(x=>Number(x.no)===no);if(!l){alert("تعذر العثور على أسئلة هذا الاختبار. حدّثي الصفحة وحاولي مرة أخرى.");return}activeLesson=no;questions=l.questions;idx=0;score=0;quizStartedAt=Date.now();elapsedSeconds=0;clearInterval(quizTimerInterval);updateQuizTimer();quizTimerInterval=setInterval(updateQuizTimer,1000);$("quizTitle").textContent=l.title;renderQ();show("quiz")}\nwindow.startLesson=startLesson;
 function updatePointsBoard(){const v=Number(localStorage.getItem("makeenPoints:"+name))||0;const el=$("totalPointsDisplay");if(el)el.textContent=v;}
 function updateQuizTimer(){if(!quizStartedAt)return;elapsedSeconds=Math.floor((Date.now()-quizStartedAt)/1000);const m=String(Math.floor(elapsedSeconds/60)).padStart(2,"0"),sec=String(elapsedSeconds%60).padStart(2,"0");$("quizTimer").textContent=m+":"+sec;}
 function formatElapsed(sec){return sec<60?sec+" ثانية":Math.floor(sec/60)+" دقيقة"+(sec%60?" و"+(sec%60)+" ثانية":"")}
@@ -392,7 +392,7 @@ routeLessons.forEach((item,i)=>{
   b.textContent=done?"مراجعة الاختبار":open?"ابدأ الاختبار":"مغلق";
   b.disabled=!done&&!open;
   b.setAttribute("data-lesson",String(no));
-  b.onclick=function(){startLesson(parseInt(this.getAttribute("data-lesson"),10));};
+  b.onclick=function(){window.startLesson(this.getAttribute("data-lesson"));};
   el.append(b);
  }else{
   const b=document.createElement("button");b.type="button";b.textContent="قريبًا";b.disabled=true;el.append(b);
