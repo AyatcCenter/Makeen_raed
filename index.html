@@ -289,7 +289,6 @@ const lessons = [
 {q:"من الغارمون؟",a:["المدينون العاجزون عن تسديد ديونهم","العاملون على جمع الزكاة","الفقراء الذين لا يجدون مسكنًا"],c:0},
 {q:"من ابن السبيل؟",a:["من يقيم في بلده","من يعمل في جمع الزكاة","المسافر الذي ضاعت نفقته أو نفدت وليس معه ما يكفيه للعودة"],c:2},
 {q:"أي جهة لا تُصرف إليها أموال الزكاة وفق نشاط الدرس؟",a:["سداد دين الفقير","بناء المساجد وإصلاح الطرق","إعانة اليتيم المستحق"],c:1}]},
-,
 {no:52,week:"استدراك رائد",title:"أعرف ديني",questions:[
 {q:"ما الركن الأول والأعظم من أركان الإيمان؟",a:["الإيمان بالملائكة","الإيمان بالله تعالى","الإيمان باليوم الآخر"],c:1},
 {q:"كم أمرًا يتضمن الإيمان بالله تعالى كما ورد في الدرس؟",a:["أربعة أمور","أمران","ستة أمور"],c:0},
@@ -356,7 +355,7 @@ function save(data){localStorage.setItem("makeenRaed",JSON.stringify(data))}
 function enter(){name=$("student").value.trim();if(!name){$("student").focus();return}save({...load(),name});updatePointsBoard();$("hello").textContent="أهلًا يا "+name+"!";show("home")}
 $("start").onclick=enter;
 $("student").addEventListener("keydown",e=>{if(e.key==="Enter")enter()});
-function startLesson(no){const l=lessons.find(x=>x.no===no);if(!l)return;activeLesson=no;questions=l.questions;idx=0;score=0;quizStartedAt=Date.now();elapsedSeconds=0;clearInterval(quizTimerInterval);updateQuizTimer();quizTimerInterval=setInterval(updateQuizTimer,1000);$("quizTitle").textContent=l.title;renderQ();show("quiz")}
+function startLesson(no){const l=lessons.find(x=>x&&Number(x.no)===Number(no));if(!l){console.error("Lesson not found:",no);return;}activeLesson=no;questions=l.questions;idx=0;score=0;quizStartedAt=Date.now();elapsedSeconds=0;clearInterval(quizTimerInterval);updateQuizTimer();quizTimerInterval=setInterval(updateQuizTimer,1000);$("quizTitle").textContent=l.title;renderQ();show("quiz")}
 function updatePointsBoard(){const v=Number(localStorage.getItem("makeenPoints:"+name))||0;const el=$("totalPointsDisplay");if(el)el.textContent=v;}
 function updateQuizTimer(){if(!quizStartedAt)return;elapsedSeconds=Math.floor((Date.now()-quizStartedAt)/1000);const m=String(Math.floor(elapsedSeconds/60)).padStart(2,"0"),sec=String(elapsedSeconds%60).padStart(2,"0");$("quizTimer").textContent=m+":"+sec;}
 function formatElapsed(sec){return sec<60?sec+" ثانية":Math.floor(sec/60)+" دقيقة"+(sec%60?" و"+(sec%60)+" ثانية":"")}
