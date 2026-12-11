@@ -73,7 +73,7 @@ body{background:linear-gradient(115deg,#e9f3fa 0%,#f3f5fb 100%)!important}
 <div class="student-grid"><div><label for="student">اسم الطالب</label><input id="student" maxlength="70" placeholder="اكتب اسمك هنا"><button class="full" id="start" style="margin-top:12px">ابدأ الرحلة</button></div><div class="student-progress"><span>تقدمك في المسار</span><div class="progress"><span></span></div></div></div>
 </section>
 
-<section id="home" class="hidden">
+<section id="home">
 <section class="points-board" style="max-width:956px;margin:0 auto 18px;padding:14px 22px;background:#fff;border:1px solid #dce8ee;border-radius:18px;display:flex;justify-content:space-between;align-items:center;color:#315f76;font-weight:700"><span>لوحة نقاطك</span><strong><span id="totalPointsDisplay">0</span> نقطة</strong></section>
 <div class="card"><div class="eyebrow">مسارك الحالي</div><h2 id="hello">أهلًا!</h2><p class="sub">اختر الدرس المتاح وابدأ الاختبار بعد مراجعته من كتابك.</p>
 <div class="progress"><span id="homeProgress"></span></div><div class="row space"><span class="small">تقدمك في الاستدراك</span><span class="lessonNo">محطاتك التعليمية</span></div></div>
@@ -231,5 +231,5 @@ const message=`إنجاز الطالب في رواق مكين 🏆
 const shareUrl=`https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(message)}`;
 window.location.href=shareUrl;
 };
-let saved=load();if(saved.name){name=saved.name;updatePointsBoard();$("student").value=name;refreshHome();show("home")}else{refreshHome();show("browse") }
+let saved=load();if(saved.name){name=saved.name;updatePointsBoard();$("student").value=name;refreshHome();show("home")}else{refreshHome();$("welcome").classList.remove("hidden");$("home").classList.remove("hidden");$("quiz").classList.add("hidden");$("result").classList.add("hidden");}
 </script></body></html>
