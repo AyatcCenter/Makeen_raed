@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#145b70">
+<title>مكين | استدراك رائد</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+*{font-family:'IBM Plex Sans Arabic',sans-serif!important}
+
+:root{--navy:#15566d;--teal:#6ca7a4;--cream:#f6f3eb;--ink:#244653;--muted:#71858a;--line:#dce5df;--gold:#d4ad62}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f7f4ec,#eaf1ed);color:var(--ink);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:18px 14px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 18px}
+.tag{font-size:12px;color:var(--navy);border:1px solid #b9d1cc;padding:8px 12px;border-radius:30px;background:#ffffff9c;font-weight:bold}
+.card{background:#fffdf9;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 12px 32px #315c6810;margin:14px 0}
+h1,h2,h3,p{margin-top:0}h1{color:var(--navy);font-size:28px;margin-bottom:8px}h2{color:var(--navy);font-size:21px}
+.sub{color:var(--muted);line-height:1.8}.eyebrow{color:var(--teal);font-size:13px;font-weight:bold;letter-spacing:.2px}
+input{width:100%;padding:15px;border:1px solid var(--line);border-radius:13px;font:inherit;background:white;margin:8px 0 14px}
+button{font:inherit;cursor:pointer;border:0;border-radius:13px;padding:14px 18px;background:var(--navy);color:white;font-weight:bold}
+button.secondary{background:#e8f0ed;color:var(--navy)}button:disabled{opacity:.45;cursor:not-allowed}.full{width:100%}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.space{justify-content:space-between}
+.lessonNo{background:#edf4f1;color:var(--navy);padding:6px 10px;border-radius:9px;font-size:12px;font-weight:bold}
+.progress{height:8px;background:#e8eeeb;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--teal);width:0;transition:.2s}
+.question{font-size:20px;line-height:1.8;color:#1d4859;margin:14px 0 20px}
+.answers{display:grid;gap:10px}.answer{padding:14px;border:1px solid var(--line);border-radius:13px;background:white;text-align:right;color:var(--ink);font-weight:normal;line-height:1.6}
+.answer.selected{border:2px solid var(--teal);background:#eef6f3}.answer.correct{border:2px solid #4d9b73;background:#edf8f0}.answer.wrong{border:2px solid #c77b73;background:#fff1ef}
+.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}.score{font-size:48px;color:var(--navy);font-weight:bold;text-align:center}
+.resultIcon{font-size:42px;text-align:center}.scratchWrap{position:relative;max-width:390px;margin:14px auto;border-radius:18px;overflow:hidden;touch-action:none;background:linear-gradient(135deg,#e9d9b2,#f7edcf);border:2px solid #d4bd86}
+.prize{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#604c25;font-weight:bold;font-size:22px;line-height:1.7}
+#scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.note{font-size:13px;color:var(--muted);line-height:1.8}.path{display:grid;gap:9px;margin-top:16px}.pathItem{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:14px;background:#fff}.pathItem .num{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:#eaf2ef;color:var(--navy);font-weight:bold}.pathItem.locked{opacity:.48;background:#f4f4f0}.pathItem.current{border:2px solid var(--teal);background:#f0f7f3}.pathItem button{margin-right:auto;padding:9px 13px;font-size:13px}.pathItem .meta{font-size:11px;color:var(--muted);margin-top:4px}
+.footer{text-align:center;color:#829398;font-size:11px;margin-top:24px}
+@media(max-width:520px){.card{padding:18px;border-radius:18px}h1{font-size:24px}}
+
+/* Riwaq Makeen welcome identity */
+body{background:linear-gradient(115deg,#e9f3fa 0%,#f3f5fb 100%)!important}
+.hero-card{max-width:956px;min-height:150px;margin:24px auto 16px;padding:24px 34px;background:linear-gradient(110deg,#f9fcff 0%,#edf5fb 100%);border:1px solid #dce8f1;border-radius:28px;box-shadow:0 12px 34px #315b7610;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-content:space-between;gap:24px;color:#244653;direction:ltr}
+.hero-copy{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:12px;text-align:right;flex:none;direction:rtl}
+
+
+
+.hero-message{grid-column:1;grid-row:1;direction:rtl;text-align:right;justify-self:stretch;font-size:clamp(20px,3.2vw,30px);line-height:1.6;font-weight:800;letter-spacing:0;color:#315f76;padding-inline:10px}
+.hero-level{display:inline-block;background:#e5f0f7;color:#416c88;border-radius:24px;padding:7px 14px;font-size:13px;font-weight:700}
+.hero-logo{display:block;width:min(42vw,230px);height:auto;max-height:110px;object-fit:contain;flex:none;align-self:flex-end}
+.student-card{max-width:956px;margin:0 auto 22px;padding:20px 24px;background:#fff;border:1px solid #e1e8ee;border-radius:22px;box-shadow:0 10px 28px #315b760d}
+.student-grid{display:grid;grid-template-columns:minmax(0,1fr) 165px;gap:18px;align-items:end}
+.student-card label{display:block;font-size:14px;font-weight:700;color:#355a70;margin:0 0 8px}
+.student-card input{width:100%;padding:14px 16px;border:1px solid #d7e1e8;border-radius:14px;background:#fbfdff;font:inherit;text-align:right;outline:none}
+.student-card input:focus{border-color:#8db9c4;box-shadow:0 0 0 3px #8db9c422}
+.student-progress{font-size:12px;color:#7c8d97;text-align:center}
+.student-progress .progress{height:7px;background:#e9eef3;border-radius:20px;overflow:hidden;margin:8px 0 0}
+.student-progress .progress span{display:block;height:100%;background:#83b7b4;width:0}
+@media(max-width:620px){
+.hero-card{margin:14px 12px;padding:18px 20px;min-height:126px;border-radius:22px;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.hero-message{font-size:clamp(16px,4vw,21px);padding:0 4px}
+.hero-copy{gap:9px}
+.hero-logo{width:clamp(110px,30vw,164px);max-height:76px}
+.hero-level{font-size:12px;padding:7px 10px}
+.student-card{margin-left:12px;margin-right:12px}
+.student-grid{grid-template-columns:1fr;gap:12px}
+.student-progress{display:flex;align-items:center;gap:12px;text-align:right}
+.student-progress .progress{flex:1;margin:0}
+}
+
+:root,body,body *{font-family:'IBM Plex Sans Arabic',sans-serif!important}
+
+.timer-box{display:flex!important;visibility:visible!important;position:sticky;top:8px;z-index:5;box-shadow:0 3px 12px #315f7612}
+.points-board{display:flex!important;visibility:visible!important;min-height:54px}
+.empty-state{padding:22px;text-align:center;border:1px dashed #b9d1cc;border-radius:16px;background:#f7faf7;color:#54727a;font-weight:600;line-height:1.9}</style></head>
+<body><main class="wrap">
+<header class="hero-card"><div class="hero-message">رحلة الاستدراك والمراجعة</div><div class="hero-copy"><img class="hero-logo" src="../IMG_20261204_120557_082.png" alt="شعار رواق مكين"><span class="hero-level">رائد 4</span></div></header>
+<section id="welcome" class="student-card">
+<div class="student-grid"><div><label for="student">اسم الطالب</label><input id="student" maxlength="70" placeholder="اكتب اسمك هنا"><button class="full" id="start" style="margin-top:12px">ابدأ الرحلة</button></div><div class="student-progress"><span>تقدمك في المسار</span><div class="progress"><span></span></div></div></div>
+</section>
+
+<section id="home" class="hidden">
+<section class="points-board" style="max-width:956px;margin:0 auto 18px;padding:14px 22px;background:#fff;border:1px solid #dce8ee;border-radius:18px;display:flex;justify-content:space-between;align-items:center;color:#315f76;font-weight:700"><span>لوحة نقاطك</span><strong><span id="totalPointsDisplay">0</span> نقطة</strong></section>
+<div class="card"><div class="eyebrow">مسارك الحالي</div><h2 id="hello">أهلًا!</h2><p class="sub">اختر الدرس المتاح وابدأ الاختبار بعد مراجعته من كتابك.</p>
+<div class="progress"><span id="homeProgress"></span></div><div class="row space"><span class="small">تقدمك في الاستدراك</span><span class="lessonNo">محطاتك التعليمية</span></div></div>
+<div class="card"><div class="row space"><h2 style="margin:0">طريق الاستدراك</h2><span class="lessonNo">مسار رائد 4</span></div>
+<p class="sub">ستظهر دروس رائد 4 هنا بعد إضافة التقويم والكتاب.</p>
+<div id="lessonPath" class="path"><div class="empty-state">المسار جاهز لاستقبال الدروس والاختبارات.</div></div><p class="small" id="doneNote">لم تُضف الدروس بعد.</p></div>
+</section>
+<section id="quiz" class="card hidden">
+<div class="row space"><span class="lessonNo">خاص بمرحلة رائد</span><span class="small" id="counter">السؤال 1 من 10</span></div>
+<h2 id="quizTitle">التوحيد وآثاره على الفرد</h2><div class="timer-box" style="display:flex;justify-content:space-between;align-items:center;background:#edf5f7;border:1px solid #d8e8eb;border-radius:12px;padding:10px 14px;margin:12px 0;color:#24586a;font-weight:700"><span>الوقت المستغرق</span><span id="quizTimer" dir="ltr">00:00</span></div><div class="progress"><span id="quizProgress"></span></div>
+<div class="question" id="question"></div><div class="answers" id="answers"></div>
+<div class="row space" style="margin-top:18px"><span class="small" id="feedback">اختر إجابة واحدة.</span><button id="next" disabled>التالي</button></div>
+</section>
+<section id="result" class="card hidden">
+<div class="resultIcon" id="resultIcon">🌟</div><h2 id="resultTitle" style="text-align:center"></h2><div class="score" id="score"></div><p class="sub" id="resultText" style="text-align:center"></p>
+<div id="passArea" class="hidden"><h3 style="text-align:center;color:var(--navy)">بطاقة مكافأتك 🎁</h3><p class="note" style="text-align:center">اسحب بإصبعك أو حرّك المؤشر على البطاقة لاكتشاف هديتك.</p>
+<div class="prize" id="prize" style="margin:14px auto;max-width:390px;border:2px solid #d4bd86;border-radius:18px;background:linear-gradient(135deg,#e9d9b2,#f7edcf)"></div>
+<button class="full" id="share">شارك على مجموعتك على تليجرام</button>
+<p class="small" style="text-align:center">ستُفتح رسالة جاهزة، ويمكنك اختيار المجموعة وإرسالها بنفسك.</p></div>
+<div id="retryArea" class="hidden"><button class="full" id="retry">أعد المحاولة</button></div>
+<button class="secondary full" style="margin-top:12px" id="backHome">العودة للرئيسية</button>
+</section>
+<footer class="footer">مكين • جيل قوي أمين — رحلة المراجعة</footer>
+</main>
+<script>
+const lessons = [];
+const routeLessons = [];
+let activeLesson=17;
+let questions=lessons[0].questions;
+const prizes=[
+"شيكولاتة من ماما 🍫","ساندوتش تحبه من ماما 🥪","قطعة كيك من ماما 🍰","آيس كريم من ماما 🍦","فشار مخصوص من ماما 🍿","ماما تحكي لك حكاية 📖",
+"10 جنيه من بابا 🎁","آيس كريم من بابا 🍦","حاجة حلوة من السوبر ماركت من بابا 🍬","بابا يلعب معك 15 دقيقة ⚽","مشوار ربع ساعة مع بابا 🚶","بابا يقول لك 3 حاجات حلوة بيحبها فيك 💚",
+"قوم احضن ماما وقول لها كلمة حلوة 🤗","بكرة طلبات البيت عليك، ساعد ماما في اللي تحتاجه 🏡","اختار مكان قعدة العيلة 🛋️","حضّر مفاجأة صغيرة لبابا أو ماما 🎁","ساعد أخوك أو أختك في حاجة محتاجينها 🤝","رتّب مكانك بنفسك وخلي ماما تشوف إنجازك ✨","اعمل مشروب تحبه وشاركه مع حد من البيت 🥤","اختار لعبة تلعبها مع إخواتك 🎲","اسأل بابا أو ماما: أقدر أساعدكم في إيه النهارده؟ 💚",
+"نصف ساعة زيادة في نشاطك المفضل بموافقة الأهل ⏰","اختار إفطار بكرة 🍳","اختار الحلوى في المشوار القادم 🍮","دعوة حلوة من ماما 🤲","حضن من ماما وبابا 🤗","شهادة بطل مكين 🏆","مكالمة مع شخص تحبه 📞","بابا يحكي لك موقفًا مضحكًا أو حكاية 😄"
+];
+let name="",idx=0,score=0,chosen=null,prize="",revealed=false,quizStartedAt=0,quizTimerInterval=null,elapsedSeconds=0,earnedPoints=0,speedBonus=0,totalPoints=0;
+const $=id=>document.getElementById(id);
+function show(id){["welcome","home","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function load(){try{return JSON.parse(localStorage.getItem("makeenRaed4")||"{}")}catch(e){return {}}}
+function save(data){localStorage.setItem("makeenRaed4",JSON.stringify(data))}
+function enter(){name=$("student").value.trim();if(!name){$("student").focus();return}save({...load(),name});updatePointsBoard();$("hello").textContent="أهلًا يا "+name+"!";show("home")}
+$("start").onclick=enter;
+$("student").addEventListener("keydown",e=>{if(e.key==="Enter")enter()});
+function startLesson(no){const l=lessons.find(x=>x&&Number(x.no)===Number(no));if(!l){console.error("Lesson not found:",no);return;}activeLesson=no;questions=l.questions;idx=0;score=0;quizStartedAt=Date.now();elapsedSeconds=0;clearInterval(quizTimerInterval);updateQuizTimer();quizTimerInterval=setInterval(updateQuizTimer,1000);$("quizTitle").textContent=l.title;renderQ();show("quiz")}
+function updatePointsBoard(){const v=Number(localStorage.getItem("makeenPoints4:"+name))||0;const el=$("totalPointsDisplay");if(el)el.textContent=v;}
+function updateQuizTimer(){if(!quizStartedAt)return;elapsedSeconds=Math.floor((Date.now()-quizStartedAt)/1000);const m=String(Math.floor(elapsedSeconds/60)).padStart(2,"0"),sec=String(elapsedSeconds%60).padStart(2,"0");$("quizTimer").textContent=m+":"+sec;}
+function formatElapsed(sec){return sec<60?sec+" ثانية":Math.floor(sec/60)+" دقيقة"+(sec%60?" و"+(sec%60)+" ثانية":"")}
+function speedPoints(sec){return sec<=60?30:sec<=90?25:sec<=120?20:sec<=180?15:sec<=240?10:sec<=300?5:0}
+function renderQ(){chosen=null;$("next").disabled=true;$("feedback").textContent="اختر إجابة واحدة.";
+$("counter").textContent=`السؤال ${idx+1} من 10`;$("quizProgress").style.width=(idx*10)+"%";
+const q=questions[idx];$("question").textContent=q.q;$("answers").innerHTML="";
+q.a.forEach((v,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=v;b.onclick=()=>{if(chosen!==null)return;chosen=i;let ok=i===q.c;if(ok)score++;[...$("answers").children].forEach((el,j)=>{if(j===q.c)el.classList.add("correct");else if(j===i)el.classList.add("wrong")});$("feedback").textContent=ok?"إجابة صحيحة، أحسنت!":"ليست هذه الإجابة الصحيحة. راجع الدرس وحاول في المرة القادمة."; $("next").disabled=false};$("answers").appendChild(b)})}
+$("next").onclick=()=>{if(idx<9){idx++;renderQ()}else finish()};
+function finish(){clearInterval(quizTimerInterval);updateQuizTimer();let passed=score>=5;speedBonus=speedPoints(elapsedSeconds);earnedPoints=score*10+speedBonus;const pointsKey="makeenPoints4:"+name;totalPoints=(Number(localStorage.getItem(pointsKey))||0)+earnedPoints;localStorage.setItem(pointsKey,String(totalPoints));updatePointsBoard();let d=load();d.totalPoints=totalPoints;d.name=name;d.lastScore=score;d.completed=d.completed||[];if(passed&&!d.completed.includes(activeLesson))d.completed.push(activeLesson);save(d);$("score").textContent=score+"/10";$("resultIcon").textContent=passed?"🏆":"💪";$("resultTitle").textContent=passed?"أحسنت يا بطل! اجتزت الاختبار":"لسه قدامك فرصة يا بطل";$("resultText").textContent=(passed?"اجتزت اختبار "+lessons.find(x=>x.no===activeLesson).title+" بنجاح. اكشف هديتك! ":"تحتاج إلى 5 إجابات صحيحة على الأقل للنجاح. راجع الدرس ثم أعد المحاولة. ")+"\nالوقت: "+formatElapsed(elapsedSeconds)+" | نقاط الإجابات: "+(score*10)+" | مكافأة السرعة: "+speedBonus+" | نقاط هذا الاختبار: "+earnedPoints+" | مجموع نقاطك: "+totalPoints; $("passArea").classList.toggle("hidden",!passed);$("retryArea").classList.toggle("hidden",passed);if(passed)initScratch();show("result")}
+$("retry").onclick=()=>startLesson(activeLesson);
+$("backHome").onclick=()=>{show("home");refreshHome()};
+function refreshHome(){let d=load();if(d.name){name=d.name;$("hello").textContent="أهلًا يا "+name+"!";$("student").value=name}const completed=d.completed||[];const next=routeLessons.find(x=>!completed.includes(x[0]));const pct=routeLessons.length?Math.round(completed.length/routeLessons.length*100):0;$("homeProgress").style.width=pct+"%";$("doneNote").textContent=routeLessons.length?`أنجزت ${completed.length} من ${routeLessons.length} محطة.`:"لم تُضف الدروس بعد.";const path=$("lessonPath");path.innerHTML="";if(!routeLessons.length){path.innerHTML='<div class="empty-state">المسار جاهز. سنضيف الدروس والاختبارات من ملفات رائد 4 عند إرسالها.</div>';return;}routeLessons.forEach((item,i)=>{const [no,title,subject]=item;const done=completed.includes(no),open=next&&next[0]===no;const el=document.createElement("div");el.className="pathItem "+(done?"done":open?"current":"locked");const num=document.createElement("span");num.className="num";num.textContent=done?"✓":String(i+1);const info=document.createElement("div");info.innerHTML=`<strong>${title}</strong><div class="meta">الحصة ${no} • ${subject}</div>`;el.append(num,info);if(lessons.some(l=>l.no===no)){const b=document.createElement("button");b.textContent=done?"مراجعة الاختبار":"ابدأ الاختبار";b.disabled=false;b.onclick=()=>startLesson(no);el.append(b)}else{const b=document.createElement("button");b.textContent="قريبًا";b.disabled=true;el.append(b)}path.append(el)})}
+function initScratch(){
+ prize=prizes[Math.floor(Math.random()*prizes.length)];
+ $("prize").textContent=prize;
+ revealed=true;
+ $("share").disabled=false;
+ $("share").textContent="شارك على مجموعتك على تليجرام";
+}
+$("share").onclick=()=>{
+const message=`إنجاز الطالب في رواق مكين 🏆
+اسم الطالب: ${name}
+اسم الدرس: ${lessons.find(x=>x.no===activeLesson).title}
+المكافأة: ${prize}
+إجمالي النقاط: ${totalPoints} نقطة`;
+const shareUrl=`https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(message)}`;
+window.location.href=shareUrl;
+};
+let saved=load();if(saved.name){name=saved.name;updatePointsBoard();$("student").value=name;refreshHome();show("home")}
+</script></body></html>
